@@ -1,0 +1,244 @@
+\epigraph{La densidad electrónica es todo lo que necesitamos saber de un sistema cuántico de muchos cuerpos.}
+         { Walter Kohn}
+
+\section{Fundamentos de la Teoría del Funcional de la Densidad (DFT)}
+
+La modelación computacional moderna de materiales desde métodos \textit{ab initio} descansa sobre modelos matemáticos y técnicas computacionales, cuyo factor común es la \textit{teoría del funcional de la densidad} o DFT\footnote{Del inglés Density Functional Theory.}. Desde una perspectiva práctica, la DFT es una herramienta útil para el estudio de moléculas, nanoestructuras, sólidos, superficies e interfaces, ya que facilita la obtención directa de aproximaciones de la ecuación de Schrödinger \cite{Giustino2014DFT_ch1,Capelle2006DFT}.
+
+El origen de este campo de estudio se suele situar en 1964, con la publicación del artículo de Hohenberg y Kohn titulado \textit{Inhomogeneous Electron Gas} en la revista Physical Review \cite{Giustino2014DFT_ch1}. A primera vista, se puede pensar que no habría relación entre un gas de electrones y la ciencia de materiales\footnote{En cualquier material sólido los átomos están organizados en una red, y cada uno aporta electrones que quedan relativamente libres para moverse. Si se miran solo esos electrones y se ignora momentáneamente la complejidad de la red atómica, lo que queda es esencialmente una nube o gas de partículas cargadas interactuando entre sí. Esta simplificación no es una burda aproximación: es una abstracción estratégica. Al estudiar cómo se comporta ese gas de electrones en presencia de un potencial externo genérico $v(\mathbf{r})$, Hohenberg y Kohn no estaban estudiando un sistema artificial. Estaban estudiando el problema general del que todos los materiales son casos particulares.}. A pesar de ello, entender las propiedades de ese gas de electrones resultó ser la clave para desarrollar modelos ab initio confiables de materiales reales.
+
+
+En el corazón de la teoría se encuentran dos elementos fundamentales: el \textit{teorema de Hohenberg-Kohn} y las \textit{ecuaciones de Kohn-Sham}. Para entender por qué estos pilares son tan poderosos, debemos dar un paso atrás y recordar el hamiltoniano para muchos cuerpos, utilizando un sistema de unidades atómicas de Hartree ($\hbar = m_{e} = e^{2} = 1 $)
+
+\begin{equation}
+    \hat{H} = \hat{T} + \hat{V}_{ee} + \hat{V}_{en} + \hat{V}_{nn}
+    \label{eq: hamilmuchoscueros}
+\end{equation}
+
+donde la energía cinética total es la suma de las contribuciones de cada electrón y cada núcleo
+\begin{equation}
+    \hat{T} = -\sum_{i=1}^{N} \frac{1}{2} \nabla_i^2 - \sum_{I=1}^{P} \frac{1}{2M_I} \nabla_I^2
+    \label{eq: cinetico}
+\end{equation}
+
+aquí los operadores laplacianos $\nabla_i^2$ actúan sobre las coordenadas del i-ésimo electrón, y $\nabla_I^2$ sobre las del I-ésimo núcleo.
+
+Para la energía potencial de repulsión electrón-electrón, cada par de electrones $i$ y $j$ se repele coulombianamente. Sumando sobre todos los pares posibles evitando contar cada par dos veces y excluyendo la autointeracción ($i \neq j$), tenemos que,
+\begin{equation}
+    \hat{V}_{ee} = \frac{1}{2}\sum_{i=1}^{N} \sum_{\substack{j=1 \\ j \neq i}}^{N} \frac{1}{| \mathbf{r}_i - \mathbf{r}_j |}
+    \label{eq: potencial_ee}
+\end{equation}
+
+Este término es el responsable de la mayor parte de la complejidad del problema de muchos cuerpos. Las correlaciones que introduce entre las posiciones de los electrones hacen que la función de onda no pueda escribirse como un simple producto de funciones de una partícula.
+
+De manera análoga para la energía potencial de repulsión núcleo-núcleo, cada par de núcleos $I$ y $J$ con cargas $Z_I$ y $Z_J$ contribuye
+\begin{equation}
+    \hat{V}_{nn} = \frac{1}{2}\sum_{I=1}^{P} \sum_{\substack{J=1 \\ J \neq I}}^{P} \frac{Z_I Z_J}{| \mathbf{R}_I - \mathbf{R}_J |}
+    \label{eq: potencial_nn}
+\end{equation}
+
+Para una geometría nuclear fija, este término es simplemente una constante que desplaza los niveles de energía pero no afecta la estructura de los estados cuánticos electrónicos. Por último, en la energía potencial de la atracción electrón-núcleo, cada electrón $i$ es atraído por cada núcleo $I$. Esta interacción, de signo negativo por ser atractiva, es la que mantiene unido al material,
+\begin{equation}
+    \hat{V}_{en} = - \sum_{I=1}^{P} \sum_{i=1}^{N} \frac{Z_I}{| \mathbf{R}_I - \mathbf{r}_i |}
+    \label{eq: potencial_en}
+\end{equation}
+
+Es este término el que conecta el movimiento de los electrones con la geometría de la red atómica: ante una configuración nuclear dada $R_I$, los electrones se mueven en el potencial externo $v(\mathbf{r}) = - e^2 \sum_{I} \frac{Z_I}{| \mathbf{R}_I - \mathbf{r} |}$ generado por los núcleos.
+
+Reemplazando las ecuaciones \ref{eq: cinetico} a \ref{eq: potencial_en} en \ref{eq: hamilmuchoscueros} tenemos que
+
+\begin{equation}
+    \left[ - \sum_{i} \frac{1}{2} \nabla_i^2
+- \sum_{I} \frac{1}{2M_I} \nabla_I^2  + \frac{1}{2} \sum_{i \neq j}  \frac{1}{|\mathbf{r}_i - \mathbf{r}_j|}
++ \frac{1}{2} \sum_{I \neq J} \frac{Z_I Z_J}{ |\mathbf{R}_I - \mathbf{R}_J|} - \sum_{i,I} \frac{Z_I}{ |\mathbf{r}_i - \mathbf{R}_I|} \right] \Psi = E_{\text{total}} \Psi
+\label{eq:Muchos-Cuerpos}
+\end{equation}
+
+Esta ecuación contiene, en principio, toda la física de equilibrio de los materiales: 
+propiedades elásticas, entalpías de formación, diagramas de fase, propiedades térmicas. 
+El problema es que resolverla de manera exacta es prácticamente imposible salvo para sistemas diminutos \cite{Giustino2014DFT_ch2,Capelle2006DFT,Kohanoff2003DFT}. 
+
+La razón es una cuestión de escala. Para describir los electrones de valencia en la celda unitaria del silicio (tan solo 8 electrones y 2 núcleos) con una malla de discretización de 
+\(\Delta x \sim 0.1 \, \text{\AA}\), se necesitarían del orden de \(10^{46}\) números complejos para especificar completamente \(\Psi\). La complejidad crece exponencialmente con el número de partículas: este es el llamado \textit{muro exponencial} de la ecuación de Schrödinger de muchos cuerpos\footnote{Es precisamente aquí donde la DFT realiza su jugada maestra. En lugar de trabajar con la función de onda de \(3(N+P)\) variables, reformula el problema en términos de la densidad electrónica \(\rho(\mathbf{r})\), que depende únicamente de tres coordenadas espaciales. El teorema de Hohenberg y Kohn garantiza que esta reducción no implica ninguna pérdida de información sobre el estado fundamental: \(\rho(\mathbf{r})\) lo determina todo. Es esta reducción dimensional la que hace que la DFT sea computacionalmente viable y, a la vez, exacta en principio.}.
+
+
+
+\subsection{Aproximación Adiabática (Born-Oppenheimer)}
+
+Para resolver la ecuación \ref{eq:Muchos-Cuerpos}, se requiere introducir simplificaciones físicas debido a la no separabilidad de sus términos de interacción coulombiana. La aproximación fundamental en este contexto es la \textit{aproximación adiabática} o de Born-Oppenheimer \cite{born1927quantentheorie}.
+
+Dado que los núcleos son al menos tres órdenes de magnitud más masivos que los electrones ($M_I \gg m$), estos últimos responden de manera instantánea a los cambios en las posiciones nucleares. Desde la perspectiva de los electrones, los núcleos pueden considerarse estacionarios. Bajo esta premisa, la función de onda total se desacopla en un producto de una función de onda electrónica $\psi_R(r)$ (que depende paramétricamente de las posiciones nucleares $R$) y una función de onda nuclear $\chi(R)$.
+
+En este régimen adiabático, el problema de muchos cuerpos se reduce a resolver la ecuación de Schrödinger únicamente para la parte electrónica. El Hamiltoniano electrónico resultante, $\hat{H}_{e}$, asume posiciones nucleares fijas y toma la forma:
+
+\begin{equation}
+\hat{H}_{e} = 
+ - \sum_{i=1}^{N} \frac{1}{2} \nabla_{i}^{2}
++ \frac{1}{2} \sum_{i \neq j}^{N} \frac{1}{|\mathbf{r}_{i} - \mathbf{r}_{j}|}
+- \sum_{I=1}^{P} \sum_{i=1}^{N} \frac{Z_{I}}{|\mathbf{R}_{I} - \mathbf{r}_{i}|}
+\label{eq: H_electronico}
+\end{equation}
+
+donde la repulsión núcleo-núcleo $V_{nn}$ (ec. \ref{eq: potencial_nn}) pasa a ser una constante aditiva que desplaza uniformemente los autovalores de energía electrónica, $E_e(R)$, permitiendo definir la energía total del sistema para cada configuración estructural como $E_{\text{total}} = E_e(R) + V_{nn}$.
+
+
+\subsection{Teoremas de Hohenberg-Kohn}
+
+La teoría del funcional de la densidad establece que la energía total de un sistema electrónico, en presencia de un potencial externo, es un funcional de la densidad electrónica. Aplicada a sólidos cristalinos, moléculas, monocapas, interfases, entre otros, permite conocer las propiedades del sistema a través de la densidad.
+Este modelo mecánico cuántico aproxima el problema de muchas partículas interactuantes a un problema de partículas no interactuantes, permitiendo solucionar el sistema de forma más sencilla.
+Lo que se conoce actualmente como Teoría del Funcional de la Densidad (DFT) tiene como autores a Hohenberg y Kohn \cite{hohenberg1964inhomogeneous} en un artículo de 1964 en el que explicaban un gas de electrones no homogéneo en un potencial externo. Posteriormente, Kohn y Sham \cite{kohn1965self} complementaron la teoría con un artículo publicado en 1965. 
+Hohenberg y Kohn afirmaron que la densidad de estado base del sistema puede utilizarse para calcular sus propiedades. En la DFT, el teorema de Hohenberg y Kohn tiene dos partes:
+
+\textbf{Teorema 1.} El potencial externo $v(\mathbf{r})$ está unívocamente determinado por la densidad electrónica $\rho(\mathbf{r})$, excepto por una constante aditiva. Es decir, no pueden existir dos potenciales externos distintos que produzcan la misma densidad de estado base.
+
+\textbf{Teorema 2.} La energía del estado base se obtiene variacionalmente, y la densidad que minimiza la energía total es la densidad exacta del estado fundamental.
+
+\subsection{Ecuaciones de Kohn-Sham}
+\label{sec: ecuaciones kohn-Sham}
+
+Gracias a la contribución de Kohn y Sham \cite{kohn1965self}, se permite la aplicación operacional de los teoremas anteriores, estableciendo que, para un sistema de electrones interactuantes, existe un sistema equivalente no interactuante cuya densidad de estado base coincide con la del sistema interactuante. 
+En su trabajo Kohn y Sham establecen un conjunto de ecuaciones autoconsistentes de partícula independiente equivalentes al problema original de muchas partículas. Estas ecuaciones tienen la forma:
+
+\begin{equation}
+\left[ -\frac{1}{2}\nabla^2 + V_{\text{eff}}(\mathbf{r}) \right]\psi_i(\mathbf{r}) = \varepsilon_i \psi_i(\mathbf{r})
+\label{eq: kohm-sham}
+\end{equation}
+
+Donde $\epsilon_i$  son los valores propios de Kohn-Sham  y $\psi_i(\mathbf{r})$ son los orbitales de la partícula simple de Kohn-Sham. El potencial efectivo está descrito como:
+
+\begin{equation}
+V_{\text{eff}}(\mathbf{r}) = V_{\text{ext}}(\mathbf{r}) + V_{\text{Hartree}}(\mathbf{r}) + V_{xc}(\mathbf{r})
+\label{eq: V_eff}
+\end{equation}
+
+Donde $V_{\text{ext}}(\mathbf{r})$ es la interacción núcleo-electrón, $ V_{\text{Hartree}}(\mathbf{r})$ es el potencial de Hartree que da cuenta de la interacción electrostática clásica y $ V_{xc}(\mathbf{r})$ es el potencial de correlación-intercambio definido como:
+
+\begin{equation}
+V_{xc}(\mathbf{r}) = \frac{\delta E_{xc}[\rho]}{\delta \rho(\mathbf{r})}
+\label{eq: V_xc}
+\end{equation}
+
+Ya que la forma del potencial de correlación-intercambio da cuenta de las interacciones mecánico-cuánticas y no tiene una expresión conocida, es necesario aproximar su representación. Sin embargo, antes de discutir las aproximaciones disponibles, conviene entender cómo las ecuaciones \ref{eq: kohm-sham} y \ref{eq: V_eff} se resuelven en la práctica, pues su solución no es directa. El potencial efectivo $V_{\text{eff}}(\mathbf{r})$ depende de $\rho(\mathbf{r})$, pero $\rho(\mathbf{r})$ se construye a partir de los orbitales $\psi_i(\mathbf{r})$ que son precisamente la solución de esas ecuaciones. Esta circularidad se resuelve mediante un procedimiento iterativo conocido como ciclo autoconsistente (SCF) \footnote{Del inglés Self-Consistent Field.}, cuyo esquema se ilustra en la figura \ref{fig:scf-dft}.
+
+\input{Figuras_cap2/Flujo_scf}
+
+El ciclo comienza con una densidad electrónica inicial de prueba $\rho^{(0)}(\mathbf{r})$, que generalmente es construida a partir de la superposición de densidades atómicas aisladas. Con ella se evalúa $V_{\text{eff}}\mathbf{(r)}$ mediante las ecuaciones \ref{eq: V_eff} y \ref{eq: V_xc}, y se resuelve el sistema de ecuaciones de Kohn-Sham (ec. \ref{eq: kohm-sham}) para obtener un nuevo conjunto de orbitales $\{ \psi_i(\mathbf{r}) \}$. A partir de estos orbitales se recalcula la densidad electrónica como
+\begin{equation}
+    \rho^{(n+1)}(\mathbf{r})=\sum_{i=1}^N |\psi_i(\mathbf{r})|^2
+\end{equation}
+
+donde la suma corre sobre los $N$ orbitales ocupados. Esta nueva densidad se compara con la densidad de entrada. Si la diferencia entre ambas supera un umbral de convergencia predefinido $\delta$, la densidad de salida se mezcla con la de entrada\footnote{La convergencia del ciclo autoconsistente se mejora mediante esquemas de mezcla de densidad. En el caso lineal, la densidad se actualiza como una combinación ponderada de la densidad de entrada y salida. En contraste, el método de Pulay (Direct Inversion in the Iterative Subspace, DIIS) construye la nueva densidad como una combinación lineal de densidades de iteraciones anteriores, minimizando el residuo $\rho^{out}-\rho^{in}$. Este enfoque acelera significativamente la convergencia y es ampliamente utilizado en códigos como Quantum ESPRESSO.} y el ciclo se repite. Cuando la diferencia cae por debajo de $\delta$, se dice que el sistema ha alcanzado la autoconsistencia, y la densidad resultante $\rho(\mathbf{r})$ es la que minimiza la energía total del sistema dentro de la aproximación  elegida para $V_{xc}$.
+
+Cabe mencionar que, en principio, el formalismo de Kohn-Sham es exacto, siendo su aproximación fundamental la forma analítica de $V_{xc}(\mathbf{r})$. La búsqueda de expresiones cada vez más precisas para este término ha sido, y sigue siendo, uno de los motores principales del desarrollo de la DFT. Las aproximaciones más utilizadas en cálculos de estado sólido se presentan a continuación.
+
+\section{Funcionales de Intercambio y Correlación}
+
+\subsection{LDA  y GGA}
+
+\paragraph{Aproximación de densidad local (LDA):}  
+Formulada por Perdew y Zunger \cite{perdew1981self}, supone que la densidad de carga electrónica del sólido varía suavemente, y que localmente puede considerarse como un gas de electrones homogéneo:
+
+\begin{equation}
+E_{xc}^{\text{LDA}}[\rho] = \int \epsilon_{xc}[\rho(\mathbf{r})] \rho(\mathbf{r})\,d\mathbf{r}
+\end{equation}
+
+Donde $\epsilon_{xc}[\rho(\mathbf{r})]$ es la energía de correlación e intercambio por electrón de un gas de electrones homogéneo de densidad uniforme $\rho(\mathbf{r})$.
+
+\paragraph{Aproximación de gradiente generalizado (GGA):}  
+Propone una mejora sobre la LDA, considerando que la distribución de correlación e intercambio de un volumen infinitesimal depende de la densidad local y de su gradiente. La forma de esta aproximación es:
+
+\begin{equation}
+E_{xc}^{\text{GGA}}[\rho] = \int \rho(\mathbf{r}) F_{xc}(\rho(\mathbf{r}), \nabla\rho(\mathbf{r}))\,d\mathbf{r}
+\end{equation}
+
+Para el término $F_{xc}(\rho(\mathbf{r}), \nabla\rho(\mathbf{r}))$ existen diferentes parametrizaciones numéricas.
+Una vez se obtuvo la aproximación para el término de correlación e intercambio, se necesita escoger un conjunto base para resolver las ecuaciones de Kohn y Sham.
+
+
+\section{Implementación computacional en sólidos}
+
+\subsection{Conjunto base de ondas planas}
+
+Dado que las funciones de onda electrónicas presentan variaciones muy pronunciadas en las regiones cercanas al núcleo (conocidas como regiones \textit{core}), los cálculos que consideran todos los electrones (\textit{all-electron}) requieren un conjunto base de ondas planas extremadamente grande para describir con precisión el comportamiento electrónico tanto cerca de los núcleos atómicos como en los intersticios del sistema. Esto conlleva un costo computacional debido al alto número de ondas planas necesario.
+
+Para solventar este problema, se recurre a la aproximación del pseudopotencial, la cual se basa en el hecho de que los electrones de \textit{core} interactúan débilmente con los átomos vecinos, mientras que los electrones de valencia son los principales responsables de la formación de enlaces químicos y las interacciones electrónicas relevantes. Al reemplazar el potencial atómico real por un pseudopotencial, las funciones de onda electrónicas se suavizan en la región de \textit{core}, eliminando las oscilaciones rápidas cerca del núcleo, mientras que fuera de esta región se mantiene el comportamiento físico correcto.
+
+Gracias a esta aproximación, el número de ondas planas requerido en el cálculo se reduce drásticamente, lo que disminuye significativamente el coste computacional y los tiempos de simulación, sin comprometer la precisión de las propiedades energéticas, que resultan comparables a las obtenidas mediante métodos \textit{all-electron}.
+
+\subsection{Pseudopotenciales}
+
+Existe una gran variedad de métodos para obtener pseudopotenciales que describan sistemas de muchos cuerpos, pese a esto, los de mayor relevancia son:
+
+\subsubsection{Pseudopotenciales que conservan la norma:}  
+La principal característica de este tipo de pseudopotenciales es que la pseudofunción de onda y la función de onda de valencia (función real) son idénticas fuera de la región core. Dentro de la región core, las pseudofunciones de onda difieren de la función de onda verdadera, pero se impone la condición de que sus normas sean iguales. Esta aproximación de pseudopotencial fue desarrollada por Hamann \cite{hamann1979norm} y luego mejorada por Bachelet \cite{bachelet1982pseudopotentials}.
+
+\subsubsection{Pseudopotenciales ultrasuaves:}
+Este enfoque de pseudopotencial, desarrollado por David Vanderbilt, se conoce como pseudopotencial \textit{ultrablando} (\textit{ultrasoft}). A diferencia de los pseudopotenciales que conservan la norma, en este caso dicha condición no es obligatoria. El requisito fundamental es que las pseudofunciones de onda coincidan con las funciones de onda reales fuera de la región de \textit{core}, mientras que dentro de esta se permite que las funciones sean lo más suaves posible.
+
+Si bien esta flexibilidad permite suavizar significativamente las funciones de onda y, por tanto, reducir el corte de energía de las ondas planas necesarias en los cálculos, introduce una complicación: las pseudofunciones de onda dentro de la región de \textit{core} no están normalizadas. Dado que en la región intersticial las pseudofunciones son idénticas a las funciones reales, comparten la misma norma en ese espacio; sin embargo, al no conservar la norma globalmente, se introduce un operador de solapamiento no trivial en la ecuación secular.
+
+Como consecuencia, la densidad de carga no puede calcularse simplemente como la suma de $\sum \psi^* \psi$, como se haría en el caso de pseudopotenciales normoconservantes. Este procedimiento directo arrojaría una densidad de carga total incorrecta. Para compensar esta falta de normalización, es necesario incorporar un término de corrección adicional, expandido en la región de \textit{core}, que garantice la recuperación de la densidad de carga electrónica válida.
+
+\subsubsection{Método de onda aumentada por proyectores (PAW):}
+\label{subsubsec:paw}
+El método PAW (\textit{Projector Augmented-Wave}), propuesto inicialmente por P. E. Blöchl \cite{Blochl1994} y posteriormente formalizado dentro del marco de los pseudopotenciales ultrasuaves por Kresse y Joubert \cite{Kresse1999}, generaliza los enfoques anteriores. A diferencia de los pseudopotenciales estándar, el esquema PAW no reemplaza definitivamente las funciones de onda verdaderas por pseudofunciones carentes de estructura nodal en la región del núcleo. En su lugar, introduce una transformación lineal exacta que relaciona las funciones de onda suaves y computacionalmente eficientes con las funciones de onda verdaderas de todos los electrones. Esta transformación permite reconstruir analíticamente el comportamiento oscilatorio correcto de las funciones de onda cerca del núcleo, combinando la eficiencia computacional de los pseudopotenciales con la precisión de los métodos \textit{all-electron}. Dicha característica resulta crucial para garantizar una descripción rigurosa de propiedades altamente localizadas que dependen de la densidad cercana al núcleo, tales como los momentos magnéticos y la química de los orbitales \textit{d}, elementos que son críticos en el estudio de sistemas que involucran metales de transición.
+
+\section{Teoría de Adsorción}
+
+La adsorción es un fenómeno en el cual átomos, iones o moléculas (denominados adsorbatos) se acumulan y se adhieren sobre la superficie de un material sólido o líquido (denominado adsorbente). En los materiales bidimensionales la extensa área superficial de la monocapa sirve como un sustrato ideal para este proceso. Dependiendo de la naturaleza e intensidad de la interacción entre el adsorbato y el adsorbente, la adsorción se clasifica principalmente en dos regímenes:
+
+\begin{itemize}
+    \item \textbf{Fisisorción:} Es un proceso dominado por interacciones físicas débiles de largo alcance, principalmente fuerzas de Van der Waals. Se caracteriza por bajas energías de enlace, alta reversibilidad y la ausencia de alteraciones significativas en la estructura electrónica del adsorbato y de la superficie. Las distancias de enlace en este régimen suelen ser considerablemente mayores que las distancias de enlaces químicos típicos.
+    
+    \item \textbf{Quimisorción:} Involucra una interacción fuerte a través del intercambio o transferencia neta de carga electrónica, culminando en la formación de verdaderos enlaces químicos (covalentes o iónicos) entre el metal de transición adsorbido y los átomos de la superficie. Este proceso es altamente direccional, suele liberar mayor cantidad de energía (altamente exotérmico) y puede modificar drásticamente las propiedades electrónicas, ópticas o magnéticas de la monocapa huésped, originando estados de impureza en la brecha de energía.
+\end{itemize}
+
+\section{Energías características del sistema}
+
+Para garantizar la viabilidad física, la estabilidad termodinámica y comprender la naturaleza de los enlaces en la monocapa de GaSe, es indispensable calcular un conjunto de energías características derivadas de los cálculos de primeros principios.
+
+\subsection{Energía de formación}
+
+La energía de formación ($E_{form}$) cuantifica la estabilidad termodinámica de un material respecto a sus elementos constituyentes en sus fases volumétricas estándar (estado fundamental). Un valor negativo en esta energía indica que la síntesis del compuesto es un proceso exotérmico y, por lo tanto, termodinámicamente favorable \cite{Demirci2017}. Acorde a las definiciones termodinámicas estándar para cálculos de estructura electrónica \cite{martin2004electronic}, para la celda unitaria de la monocapa de GaSe (que contiene 2 átomos de Ga y 2 de Se), la energía de formación por fórmula unitaria se calcula mediante la expresión:
+
+\begin{equation}
+    E_{form} = \frac{E_{totMonocapa}}{2} - \left(\frac{E_{GaFund}}{8}\right) - \left(\frac{E_{SeFund}}{3}\right)
+    \label{eq: Eformacion}
+\end{equation}
+
+Donde $E_{totMonocapa}$ es la energía total de la celda unitaria de la monocapa relajada. Los términos $E_{GaFund}$ y $E_{SeFund}$ corresponden a las energías totales de las celdas volumétricas del Galio (fase ortorrómbica con 8 átomos por celda) y del Selenio (fase trigonal con 3 átomos por celda), respectivamente. Los factores fraccionarios normalizan la energía por átomo en su estado fundamental.
+
+\subsection{Energía de cohesión}
+
+La energía de cohesión ($E_{coh}$) es una medida directa de la fuerza de los enlaces químicos intramoleculares (intracapa). Representa la energía promedio requerida para disociar completamente la red cristalina de la monocapa en átomos neutros aislados en el vacío. Aplicando el formalismo de energía cohesiva de cristales \cite{martin2004electronic, Demirci2017} a la celda unitaria de GaSe, se calcula normalizando por el número total de átomos ($N=4$) mediante la ecuación:
+
+\begin{equation}
+    E_{coh} = \frac{E_{totMonocapa} - 2(E_{GaIso}) - 2(E_{SeIso})}{4}
+    \label{eq: Ecohesion}
+\end{equation}
+
+Donde $E_{GaIso}$ y $E_{SeIso}$ representan las energías de un átomo aislado de Galio y Selenio, respectivamente, calculadas situando un único átomo en una caja de vacío lo suficientemente grande para evitar autointeracciones. Magnitudes grandes y negativas de $E_{coh}$ son un fuerte indicativo de la robustez de los enlaces covalentes Ga-Ga y Ga-Se en el plano bidimensional.
+
+\subsection{Energía de exfoliación}
+
+Representa el costo energético por unidad de área necesario para separar una capa individual de la superficie de un cristal multicapa. Acorde a la definición tradicional para cálculos de primeros principios \cite{jung2018rigorous}, se define como:
+
+\begin{equation}
+    E_{exf} =  \frac{E_{monocapa} -E_{bulk\_N\_layers} + E_{bulk\_(N-1)\_layers}}{A_{sup}}
+    \label{eq: Eexfoliacion}
+\end{equation}
+
+Donde $E_{bulk\_N\_layers}$ y $E_{bulk\_(N-1)\_layers}$ son las energías de un \textit{slab} de material de $N$ y $N-1$ capas, respectivamente. $E_{monocapa}$ es la energía de la capa aislada y $A_{sup}$ es el área superficial de la celda unitaria en el plano basal. Un valor de $E_{exf}$ del orden de las decenas de $\text{meV/\AA}^2$ es el estándar para considerar a un material como fácilmente exfoliable \cite{bjorkman2012van}.
+
+
+\subsection{Energía de adsorción}
+
+Para evaluar la viabilidad termodinámica y la estabilidad de la interacción entre los metales de transición (Cr, Mn, Co, Ni) y la monocapa de GaSe, se calcula la energía de adsorción ($E_{ads}$). Acorde a la metodología reportada en la literatura para el modelado computacional de adsorción sobre superficies bidimensionales \cite{dicalcog2_2022}, esta magnitud se define como la diferencia entre la energía del sistema combinado y las energías de sus componentes aislados relajados:
+
+\begin{equation}
+    E_{ads} = E_{sistema} - E_{monocapa} - E_{\text{átomo aislado}}
+\label{eq:E-ads}    
+\end{equation}
+
+
+Donde $E_{sistema}$ es la energía total de la monocapa de GaSe con el átomo metálico adsorbido, $E_{monocapa}$ es la energía de la monocapa de GaSe prístina, y $E_{\text{átomo aislado}}$ corresponde a la energía de un único átomo del metal de transición calculado en una caja de vacío. Bajo esta convención de signos, un valor negativo de $E_{ads}$ indica que el proceso de adsorción es exotérmico y que el sistema resultante es energéticamente más estable que sus partes separadas.

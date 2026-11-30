@@ -1,0 +1,186 @@
+\begin{figure}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    timeline/.style={thick},
+    event/.style={
+        draw, rounded corners=4pt,
+        align=left, font=\small,
+        inner sep=6pt, text width=3.6cm
+    },
+    year/.style={font=\bfseries\small},
+    dot/.style={circle, fill, inner sep=2pt},
+    dot_big/.style={circle, fill, inner sep=3pt},
+]
+
+% Capas de dibujo: fondo, líneas y frente
+\pgfdeclarelayer{background}
+\pgfdeclarelayer{lines}
+\pgfsetlayers{background,lines,main}
+
+% Capa de fondo: eje de la línea de tiempo
+\begin{pgfonlayer}{background}
+    \draw[timeline] (0,0) -- (26,0);
+
+    \foreach \x in {
+        0.5, 3, 6, 8, 10, 12.5, 14.5,
+        16.5, 18.5, 20, 21.5, 23, 24.5, 26
+    }{
+        \draw (\x,0.15) -- (\x,-0.15);
+    }
+\end{pgfonlayer}
+
+% Capa de líneas: conectores verticales de cada evento
+\begin{pgfonlayer}{lines}
+    \draw[thin] (0.5,0)  -- (0.5,-23.0);
+    \draw[thin] (3,0)    -- (3,-21.0);
+    \draw[thin] (6,0)    -- (6,-19.4);
+    \draw[thin] (8,0)    -- (8,-17.8);
+    \draw[thin] (10,0)   -- (10,-16.3);
+    \draw[thin] (12.5,0) -- (12.5,-14.85);
+    \draw[thin] (14.5,0) -- (14.5,-12.8);
+    \draw[thin] (16.5,0) -- (16.5,-11.3);
+    \draw[thin] (18.5,0) -- (18.5,-9.7);
+    \draw[thin] (20,0)   -- (20,-8.2);
+    \draw[thin] (21.5,0) -- (21.5,-6.1);
+    \draw[thin] (23,0)   -- (23,-4.5);
+    \draw[thin] (24.5,0) -- (24.5,-2.5);
+    \draw[thin] (26,0)   -- (26,-1);
+\end{pgfonlayer}
+
+% Capa principal: años, puntos y cuadros de texto
+
+% Etiquetas de año
+\foreach \x/\yr in {
+    0.5/Pre-2004, 3/2004, 6/2010,
+    8/2011, 12.5/2012,
+    16.5/2014, 20/2015,
+    21.5/2016, 23/2018,
+    24.5/2021, 26/2025
+}{
+    \node[year] at (\x,0.55) {\yr};
+}
+
+% Eventos
+
+% Pre-2004
+\node[dot_big, fill=violet!70!black] at (0.5,0) {};
+\node[dot_big, fill=violet!70!black] at (0.5,-23) {};
+\node[event, fill=violet!15, draw=violet!50!black,
+      anchor=north west] at (0.5,-23) {%
+    Grafito y MoS$_2$\\ como modelos de\\ sistemas laminares \cite{Ren2026Roadmap}.};
+
+% 2004
+\node[dot_big, fill=violet!70!black] at (3,0) {};
+\node[dot_big, fill=violet!70!black] at (3,-21) {};
+\node[event, fill=violet!15, draw=violet!50!black,
+      anchor=north west] at (3,-21) {%
+    Aislamiento del\\ grafeno (Novoselov \& Geim).};
+
+% 2010
+\node[dot, fill=teal!70!black] at (6,0) {};
+\node[dot, fill=teal!70!black] at (6,-18.95) {};
+\node[event, fill=teal!15, draw=teal!50!black,
+      anchor=north west] at (6,-18.95) {%
+    h-BN como sustrato\\ideal para grafeno \cite{Dean2010}.};
+
+% 2011 (a)
+\node[dot, fill=teal!70!black] at (8,0) {};
+\node[dot, fill=teal!70!black] at (8,-16.95) {};
+\node[event, fill=teal!15, draw=teal!50!black,
+      anchor=north west] at (8,-16.95) {%
+    Transistor de\\monocapa MoS$_2$ \cite{dicalcog1_2012,Manzeli2017}};
+
+% 2011 (b)
+\node[dot, fill=teal!70!black] at (10,0) {};
+\node[dot, fill=teal!70!black] at (10,-15.45) {};
+\node[event, fill=teal!15, draw=teal!50!black,
+      anchor=north west] at (10,-15.45) {%
+    Descubrimiento\\de los MXenos \cite{Hartman2019}.};
+
+% 2012 (a)
+\node[dot, fill=violet!70!black] at (12.5,0) {};
+\node[dot, fill=violet!70!black] at (12.5,-13.95) {};
+\node[event, fill=violet!15, draw=violet!50!black,
+      anchor=north west] at (12.5,-13.95
+      ) {%
+    Síntesis\\del siliceno \cite{Vogt2018,Hartman2019}.};
+
+% 2012 (b)
+\node[dot, fill=violet!70!black] at (14.5,0) {};
+\node[dot, fill=violet!70!black] at (14.5,-12) {};
+\node[event, fill=violet!15, draw=violet!50!black,
+      anchor=north west] at (14.5,-12) {%
+    Dispositivos GaSe y GaS por\\ exfoliación \cite{Late2012GaSGaSe}.};
+
+% 2014 (a)
+\node[dot, fill=teal!70!black] at (16.5,0) {};
+\node[dot, fill=teal!70!black] at (16.5,-10.5) {};
+\node[event, fill=teal!15, draw=teal!50!black,
+      anchor=north west] at (16.5,-10.5) {%
+    Aislamiento\\del fosforeno \cite{Bhimanapati2015RecentAdvances}.};
+
+% 2014 (b)
+\node[dot, fill=teal!70!black] at (18.5,0) {};
+\node[dot, fill=teal!70!black] at (18.5,-9) {};
+\node[event, fill=teal!15, draw=teal!50!black,
+      anchor=north west] at (18.5,-9) {%
+    Síntesis\\del germaneno \cite{Vogt2018}.};
+
+% 2015
+\node[dot, fill=violet!70!black] at (20,0) {};
+\node[dot, fill=violet!70!black] at (20,-7.5) {};
+\node[event, fill=violet!15, draw=violet!50!black,
+      anchor=north west] at (20,-7.5) {%
+    Estaneno y\\ borofeno \cite{Vogt2018,Hartman2019}.};
+
+% 2016
+\node[dot, fill=teal!70!black] at (21.5,0) {};
+\node[dot, fill=teal!70!black] at (21.5,-5.5) {};
+\node[event, fill=teal!15, draw=teal!50!black,
+      anchor=north west] at (21.5,-5.5) {%
+    GaN 2D por\\encapsulación\\en grafeno \cite{Nitruros4_2020,Nitruros3_2023}.};
+
+% 2018
+\node[dot_big, fill=violet!70!black] at (23,0) {};
+\node[dot_big, fill=violet!70!black] at (23,-4) {};
+\node[event, fill=violet!15, draw=violet!50!black,
+      anchor=north west] at (23,-4) {%
+    Grafeno de ángulo\\mágico \cite{Ren2026Roadmap}.};
+
+% 2021
+\node[dot, fill=teal!70!black] at (24.5,0) {};
+\node[dot, fill=teal!70!black] at (24.5,-2.5) {};
+\node[event, fill=teal!15, draw=teal!50!black,
+      anchor=north west] at (24.5,-2.5
+      ) {%
+    Nuevos polimorfos\\del GaSe \cite{Yu2024}.};
+
+% 2025
+\node[dot_big, fill=blue!70!black] at (26,0) {};
+\node[dot_big, fill=blue!70!black] at (26,-1) {};
+\node[event, fill=blue!15, draw=blue!50!black,
+      anchor=north west] at (26,-1) {%
+    IA y escalado de materiales 2D \cite{Ren2026Roadmap}.};
+
+% Leyenda
+\node[draw, fill=violet!15, rounded corners=3pt,
+      minimum width=0.4cm, minimum height=0.3cm,
+      inner sep=2pt] at (5,-25.5) {};
+\node[font=\small, anchor=west] at (5.4,-25.5) {Hitos mayores};
+
+\node[draw, fill=teal!15, rounded corners=3pt,
+      minimum width=0.4cm, minimum height=0.3cm,
+      inner sep=2pt] at (11,-25.5) {};
+\node[font=\small, anchor=west] at (11.4,-25.5) {Avances experimentales};
+
+\node[draw, fill=blue!15, rounded corners=3pt,
+      minimum width=0.4cm, minimum height=0.3cm,
+      inner sep=2pt] at (18,-25.5) {};
+\node[font=\small, anchor=west] at (18.4,-25.5) {Presente};
+
+\end{tikzpicture}
+}
+\caption{Línea de tiempo del desarrollo de los materiales bidimensionales.}
+\label{fig:timeline_2D}
+\end{figure}

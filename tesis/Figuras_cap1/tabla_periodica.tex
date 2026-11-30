@@ -1,0 +1,165 @@
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  elem/.style={
+    draw=gray!60,
+    minimum width=0.75cm,
+    minimum height=0.75cm,
+    font=\sffamily\footnotesize,
+    fill=cellwhite,
+    inner sep=0pt
+  },
+  grp/.style={
+    font=\sffamily\tiny\bfseries,
+    text=gray!70
+  },
+  metalstyle/.style={fill=metal!50},
+  calcstyle/.style={fill=calcogeno!60}
+]
+
+\def\s{0.78}
+
+% -------------------------------------------------------
+
+% Números de grupo (fila superior)
+\foreach \g in {1,18}{
+  \node[grp] at (\g*\s, -0.3*\s) {\g};
+}
+
+% Números de grupo (fila superior)
+\foreach \g in {2,13,14,15,16,17,18}{
+  \node[grp] at (\g*\s, -1.3*\s) {\g};
+}
+
+% Números de grupo (fila superior)
+\foreach \g in {3,4,5,6,7,8,9,10,11,12}{
+  \node[grp] at (\g*\s, -3.3*\s) {\g};
+}
+
+% -------------------------------------------------------
+% Periodo 1
+\node[elem] at (1*\s, -1*\s) {H};
+\node[elem] at (18*\s,-1*\s) {He};
+
+% Periodo 2
+\node[elem] at (1*\s, -2*\s) {Li};
+\node[elem] at (2*\s, -2*\s) {Be};
+\node[elem] at (13*\s,-2*\s) {B};
+\node[elem] at (14*\s,-2*\s) {C};
+\node[elem] at (15*\s,-2*\s) {N};
+\node[elem] at (16*\s,-2*\s) {O};
+\node[elem] at (17*\s,-2*\s) {F};
+\node[elem] at (18*\s,-2*\s) {Ne};
+
+% Periodo 3
+\node[elem] at (1*\s, -3*\s) {Na};
+\node[elem] at (2*\s, -3*\s) {Mg};
+\node[elem] at (13*\s,-3*\s) {Al};
+\node[elem] at (14*\s,-3*\s) {Si};
+\node[elem] at (15*\s,-3*\s) {P};
+\node[elem, calcstyle] at (16*\s,-3*\s) {\textbf{S}};
+\node[elem] at (17*\s,-3*\s) {Cl};
+\node[elem] at (18*\s,-3*\s) {Ar};
+
+% Periodo 4
+\node[elem] at (1*\s, -4*\s) {K};
+\node[elem] at (2*\s, -4*\s) {Ca};
+\node[elem] at (3*\s, -4*\s) {Sc};
+\node[elem] at (4*\s, -4*\s) {Ti};
+\node[elem] at (5*\s, -4*\s) {V};
+\node[elem] at (6*\s, -4*\s) {Cr};
+\node[elem] at (7*\s, -4*\s) {Mn};
+\node[elem] at (8*\s, -4*\s) {Fe};
+\node[elem] at (9*\s, -4*\s) {Co};
+\node[elem] at (10*\s,-4*\s) {Ni};
+\node[elem] at (11*\s,-4*\s) {Cu};
+\node[elem] at (12*\s,-4*\s) {Zn};
+\node[elem, metalstyle] at (13*\s,-4*\s) {\textbf{Ga}};
+\node[elem] at (14*\s,-4*\s) {Ge};
+\node[elem] at (15*\s,-4*\s) {As};
+\node[elem, calcstyle] at (16*\s,-4*\s) {\textbf{Se}};
+\node[elem] at (17*\s,-4*\s) {Br};
+\node[elem] at (18*\s,-4*\s) {Kr};
+
+% Periodo 5
+\node[elem] at (1*\s, -5*\s) {Rb};
+\node[elem] at (2*\s, -5*\s) {Sr};
+\node[elem] at (3*\s, -5*\s) {Y};
+\node[elem] at (4*\s, -5*\s) {Zr};
+\node[elem] at (5*\s, -5*\s) {Nb};
+\node[elem] at (6*\s, -5*\s) {Mo};
+\node[elem] at (7*\s, -5*\s) {Tc};
+\node[elem] at (8*\s, -5*\s) {Ru};
+\node[elem] at (9*\s, -5*\s) {Rh};
+\node[elem] at (10*\s,-5*\s) {Pd};
+\node[elem] at (11*\s,-5*\s) {Ag};
+\node[elem] at (12*\s,-5*\s) {Cd};
+\node[elem, metalstyle] at (13*\s,-5*\s) {\textbf{In}};
+\node[elem] at (14*\s,-5*\s) {Sn};
+\node[elem] at (15*\s,-5*\s) {Sb};
+\node[elem, calcstyle] at (16*\s,-5*\s) {\textbf{Te}};
+\node[elem] at (17*\s,-5*\s) {I};
+\node[elem] at (18*\s,-5*\s) {Xe};
+
+% Periodo 6
+\node[elem] at (1*\s, -6*\s) {Cs};
+\node[elem] at (2*\s, -6*\s) {Ba};
+\node[elem,font=\sffamily\tiny] at (3*\s, -6*\s) {La-Lu};
+\node[elem] at (4*\s, -6*\s) {Hf};
+\node[elem] at (5*\s, -6*\s) {Ta};
+\node[elem] at (6*\s, -6*\s) {W};
+\node[elem] at (7*\s, -6*\s) {Re};
+\node[elem] at (8*\s, -6*\s) {Os};
+\node[elem] at (9*\s, -6*\s) {Ir};
+\node[elem] at (10*\s,-6*\s) {Pt};
+\node[elem] at (11*\s,-6*\s) {Au};
+\node[elem] at (12*\s,-6*\s) {Hg};
+\node[elem] at (13*\s,-6*\s) {Tl};
+\node[elem] at (14*\s,-6*\s) {Pb};
+\node[elem] at (15*\s,-6*\s) {Bi};
+\node[elem] at (16*\s,-6*\s) {Po};
+\node[elem] at (17*\s,-6*\s) {At};
+\node[elem] at (18*\s,-6*\s) {Rn};
+
+% Periodo 7
+\node[elem] at (1*\s, -7*\s) {Fr};
+\node[elem] at (2*\s, -7*\s) {Ra};
+\node[elem,font=\sffamily\tiny] at (3*\s, -7*\s) {Ac-Lr};
+\node[elem] at (4*\s, -7*\s) {Rf};
+\node[elem] at (5*\s, -7*\s) {Db};
+\node[elem] at (6*\s, -7*\s) {Sg};
+\node[elem] at (7*\s, -7*\s) {Bh};
+\node[elem] at (8*\s, -7*\s) {Hs};
+\node[elem] at (9*\s, -7*\s) {Mt};
+\node[elem] at (10*\s,-7*\s) {Ds};
+\node[elem] at (11*\s,-7*\s) {Rg};
+\node[elem] at (12*\s,-7*\s) {Cn};
+\node[elem] at (13*\s,-7*\s) {Nh};
+\node[elem] at (14*\s,-7*\s) {Fl};
+\node[elem] at (15*\s,-7*\s) {Mc};
+\node[elem] at (16*\s,-7*\s) {Lv};
+\node[elem] at (17*\s,-7*\s) {Ts};
+\node[elem] at (18*\s,-7*\s) {Og};
+
+% -------------------------------------------------------
+\node[
+  draw=gray!60,
+  fill=cellwhite,
+  minimum width=4.5cm,
+  minimum height=1.6cm,
+  font=\sffamily\scriptsize,
+  anchor=west
+]
+at (4.5*\s,-0.2*\s)
+{
+\begin{tabular}{@{}l l@{}}
+\multicolumn{2}{l}{\textbf{MX (monocalcogenoides)}} \\[2pt]
+{\color{metal}\rule{0.3cm}{0.3cm}} & M = Metal (Grupo III) \\
+{\color{calcogeno}\rule{0.3cm}{0.3cm}} & X = Calcógeno \\
+\end{tabular}
+};
+\end{tikzpicture}
+
+\caption{Tabla periódica parcial donde se muestran los elementos de los grupos III y VI relevantes para la formación de monocalcogenuros laminares (MX). Se destacan los metales del grupo III (Ga, In) y los calcógenos del grupo VI (S, Se, Te), cuyas combinaciones dan lugar a compuestos bidimensionales con estructura tipo van der Waals.}
+\label{fig:tabla_periodica}
+\end{figure}

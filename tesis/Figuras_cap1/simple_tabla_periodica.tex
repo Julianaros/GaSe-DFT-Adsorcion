@@ -1,0 +1,37 @@
+\begin{center}
+\shorthandoff{>}
+\begin{tikzpicture}[scale=1]
+
+% Colores
+\definecolor{metal}{RGB}{70,130,180}
+\definecolor{calcogeno}{RGB}{60,179,113}
+
+\def\s{1}
+
+% --- Grupo 13 (Metales) ---
+\node[draw, fill=metal!30, minimum size=\s cm] at (0,3) {Al};
+\node[draw, fill=metal!50, minimum size=\s cm] at (0,2) {\textbf{Ga}};
+\node[draw, fill=metal!50, minimum size=\s cm] at (0,1) {\textbf{In}};
+
+\node[above=0.4cm] at (0,3.5) {\small \textbf{Grupo III (M)}};
+
+% --- Grupo 16 (Calcógenos) ---
+\node[draw, fill=calcogeno!50, minimum size=\s cm] at (5,3) {\textbf{S}};
+\node[draw, fill=calcogeno!70, minimum size=\s cm] at (5,2) {\textbf{Se}};
+\node[draw, fill=calcogeno!50, minimum size=\s cm] at (5,1) {\textbf{Te}};
+
+\node[above=0.4cm] at (5,3.5) {\small \textbf{Calcógenos (X)}};
+
+% --- Fórmula ---
+\node at (2.5,1.5) {\Huge \textbf{MX}};
+
+% --- Ejemplo  ---
+\node at (2.5,-0.2) {\textbf{GaSe}};
+
+% --- Leyenda  ---
+\node at (0,-1.2) {\color{metal}\rule{0.4cm}{0.4cm} \hspace{0.2cm} Metal (Grupo III)};
+\node at (5,-1.2) {\color{calcogeno}\rule{0.4cm}{0.4cm} \hspace{0.2cm} Calcógeno};
+
+\end{tikzpicture}
+\shorthandon{>}
+\end{center}

@@ -1,0 +1,190 @@
+\documentclass[12pt,oneside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{2212}{\textminus}
+% ----------------------------
+% PAQUETES
+% ----------------------------
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{physics}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{mathpazo}
+\usepackage{epigraph}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usepackage{microtype}   % mejora la justificación del texto
+\usepackage{pifont}      % símbolos tipográficos (\ding)
+\usepackage{pgfornament} % florón del separador de agradecimientos
+
+\usepackage[font=footnotesize]{caption}
+
+\usepackage{cjhebrew}
+
+% ------------------ Colores ------------------
+\definecolor{cellwhite}{RGB}{245,245,245}
+\definecolor{metal}{RGB}{70,130,180}
+\definecolor{calcogeno}{RGB}{60,179,113}
+
+% ----------------------------
+% ESTILO CAPÍTULOS
+% ----------------------------
+\definecolor{numcolor}{gray}{0.80}
+\definecolor{titlecolor}{RGB}{30, 30, 30}
+
+\titleformat{\chapter}[hang]
+  {\normalfont}
+  {\fontsize{80}{80}\selectfont\color{numcolor}\thechapter}
+  {20pt}
+  {\fontsize{18}{22}\selectfont\bfseries\color{titlecolor}\raisebox{18pt}}
+  [\vspace{-25pt}\rule{\textwidth}{0.8pt}\vspace{8pt}]
+
+\titlespacing*{\chapter}{0pt}{-60pt}{40pt}
+
+\geometry{
+ a4paper,
+ left=2cm,
+ right=2cm,
+ top=2.5cm,
+ bottom=2.5cm
+}
+
+\onehalfspacing
+
+% ----------------------------
+% FORMATO ENCABEZADO
+% ----------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\fancyhead[L]{\nouppercase{\leftmark}}
+
+% ----------------------------
+% ESTILO EPÍGRAFE
+% ----------------------------
+\setlength{\epigraphwidth}{0.55\textwidth}
+\renewcommand{\epigraphflush}{flushright}
+\renewcommand{\sourceflush}{flushright}
+\renewcommand{\epigraphrule}{0pt}
+\setlength{\beforeepigraphskip}{-1.5\baselineskip}
+\setlength{\afterepigraphskip}{0.5\baselineskip}
+% Cita en itálica, fuente levemente más pequeña
+\renewcommand{\textflush}{flushright}
+\let\originalepigraph\epigraph
+\renewcommand{\epigraph}[2]{%
+  \originalepigraph{\small\itshape #1}{\small\scshape #2}%
+}
+
+
+% ----------------------------
+% INICIO DEL DOCUMENTO
+% ----------------------------
+\begin{document}
+
+% Portada
+\input{portada}
+
+\frontmatter
+
+% Contraportada
+\input{contraportada}
+% Dedicatoria
+\input{dedicatoria}
+
+%% Para agradecimientos %%
+% Encabezado de cada firmante
+\newcommand{\firmante}[1]{%
+  \bigskip
+  {\centering\fontfamily{pzc}\selectfont\Large #1\par}
+  \medskip
+}
+% Separador ornamental entre bloques
+\newcommand{\separadoragrad}{%
+  \vspace{1.6\baselineskip}
+  {\centering
+   \textcolor{numcolor}{\rule[0.5ex]{0.12\textwidth}{0.3pt}}\,%
+   \pgfornament[width=1.3cm, color=numcolor]{124}\,%
+   \textcolor{numcolor}{\rule[0.5ex]{0.12\textwidth}{0.3pt}}\par}
+  \vspace{1.6\baselineskip}
+}
+\chapter*{Agradecimientos}
+\input{agradecimientos}
+%% Fin agradecimientos %%
+\chapter*{Resumen}
+\input{resumen}
+
+\chapter*{Abstract}
+\input{abstract}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+
+\chapter{Introducción}
+\input{cap1_introduccion}
+
+\chapter{Fundamentación teórica}
+\input{cap2_marco_teorico}
+
+\chapter{Metodología computacional}
+\input{cap3_metodos}
+
+\chapter{Resultados y Discusión}
+\input{cap4_resultados}
+
+\chapter{Conclusiones}
+\input{cap5_conclusiones}
+
+\chapter*{Participaciones en Eventos y Publicaciones}
+\addcontentsline{toc}{chapter}{Participaciones en Eventos y Publicaciones}
+\input{eventos_publicaciones}
+
+\bibliographystyle{unsrt}
+\bibliography{referencias}
+
+
+% ========================
+% ANEXOS
+% ========================
+\clearpage                         
+\thispagestyle{empty}               
+\begin{center}
+    \vspace*{\fill}
+    {\fontsize{28}{32}\selectfont\color{numcolor} Anexos}
+    \vspace*{\fill}
+\end{center}
+
+\clearpage 
+
+\appendix
+\renewcommand{\appendixname}{Anexo}
+
+\chapter{Simetría cristalográfica del GaSe}
+\input{anexo_grupos_espaciales}
+
+\chapter{Seleniuro de Galio (GaSe) en su fase volumétrica}
+\input{anexo_optimizacion_volumen}
+
+\chapter{Pruebas de convergencia del GaSe en monocapa}
+\input{anexo_optimizacion_monocapa}
+
+\end{document}

@@ -1,0 +1,165 @@
+\epigraph{La simetría es una idea mediante la cual el hombre ha tratado, a través de los tiempos, de comprender y crear orden, belleza y perfección.}
+{Hermann Weyl}
+\label{sec: simetria}
+
+En este apéndice se resumen los grupos espaciales empleados para describir las estructuras cristalinas del GaSe estudiadas en este trabajo. En particular, se presentan los elementos de simetría asociados al cristal volumétrico del polimorfo $\beta$ y a la monocapa aislada, así como los operadores matriciales básicos utilizados para representar dichas simetrías.
+
+\section{Grupo espacial \texorpdfstring{$P\bar{6}m2$}{P-6m2} (N$^\circ$ 187)}
+
+La monocapa de GaSe presenta la simetría correspondiente al grupo espacial
+$P\bar{6}m2$ (N$^\circ$ 187), perteneciente al sistema cristalino hexagonal.
+La nomenclatura internacional del grupo espacial puede interpretarse mediante
+los elementos de simetría resumidos en la tabla
+\ref{tab:grupo187}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{p{2cm}p{11cm}}
+\toprule
+\textbf{Símbolo} & \textbf{Significado} \\
+\midrule
+$P$ & Celda primitiva.\\
+
+$\bar{6}$ &
+Eje de roto-inversión de orden seis, equivalente a una rotación de
+$60^\circ$ seguida de una inversión respecto al centro de simetría.\\
+
+$m$ &
+Plano de simetría (espejo).\\
+
+$2$ &
+Eje de rotación de orden dos ($180^\circ$).\\
+\bottomrule
+\end{tabular}
+\caption{Elementos de simetría del grupo espacial $P\bar{6}m2$ (N$^\circ$ 187).}
+\label{tab:grupo187}
+\end{table}
+
+\newpage
+\section{Grupo espacial \texorpdfstring{$P6_{3}/mmc$}{P63/mmc} (N$^\circ$ 194)}
+
+El GaSe en su forma volumétrica corresponde al polimorfo $\beta$, cuya
+estructura cristalina pertenece al grupo espacial
+$P6_{3}/mmc$ (N$^\circ$ 194). La notación de Hermann--Mauguin para este grupo
+espacial se interpreta mediante los elementos mostrados en la tabla
+\ref{tab:grupo194}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{p{2cm}p{11cm}}
+\toprule
+\textbf{Símbolo} & \textbf{Significado} \\
+\midrule
+$P$ &
+Celda primitiva.\\
+
+$6_{3}$ &
+Eje tornillo de orden seis. Corresponde a una rotación de
+$60^\circ$ seguida de una traslación de $\tfrac{c}{2}$ a lo largo del eje
+cristalográfico.\\
+
+$m$ &
+Plano de simetría perpendicular al eje principal.\\
+
+$m$ &
+Plano de simetría vertical.\\
+
+$c$ &
+Plano de deslizamiento tipo $c$, que combina una reflexión con una
+traslación de $\tfrac{c}{2}$.\\
+\bottomrule
+\end{tabular}
+\caption{Elementos de simetría del grupo espacial $P6_{3}/mmc$ (N$^\circ$ 194).}
+\label{tab:grupo194}
+\end{table}
+
+\section{Operadores matriciales de simetría}
+
+Los operadores de simetría empleados para describir las transformaciones
+espaciales de los grupos anteriores pueden expresarse mediante matrices
+de transformación en coordenadas cartesianas.
+
+\subsection*{Rotación}
+
+Las rotaciones de orden $n$ alrededor de los ejes cartesianos se representan por
+
+\[
+R_x(\theta)=
+\begin{pmatrix}
+1&0&0\\
+0&\cos\theta&\sin\theta\\
+0&-\sin\theta&\cos\theta
+\end{pmatrix},
+\]
+
+\[
+R_y(\theta)=
+\begin{pmatrix}
+\cos\theta&0&\sin\theta\\
+0&1&0\\
+-\sin\theta&0&\cos\theta
+\end{pmatrix},
+\]
+
+\[
+R_z(\theta)=
+\begin{pmatrix}
+\cos\theta&-\sin\theta&0\\
+\sin\theta&\cos\theta&0\\
+0&0&1
+\end{pmatrix},
+\]
+
+donde $\theta=2\pi/n$.
+
+\subsection*{Inversión}
+
+\[
+I=
+\begin{pmatrix}
+-1&0&0\\
+0&-1&0\\
+0&0&-1
+\end{pmatrix}.
+\]
+
+\subsection*{Roto-inversión}
+
+Una roto-inversión de orden $n$ se obtiene mediante
+
+\[
+\bar{n}=IR_n,
+\]
+
+donde $R_n$ representa la rotación de orden $n$.
+
+\subsection*{Planos espejo}
+
+Los operadores espejo respecto a los planos coordenados vienen dados por
+
+\[
+m_{xy}=
+\begin{pmatrix}
+1&0&0\\
+0&1&0\\
+0&0&-1
+\end{pmatrix},
+\]
+
+\[
+m_{xz}=
+\begin{pmatrix}
+1&0&0\\
+0&-1&0\\
+0&0&1
+\end{pmatrix},
+\]
+
+\[
+m_{yz}=
+\begin{pmatrix}
+-1&0&0\\
+0&1&0\\
+0&0&1
+\end{pmatrix}.
+\]

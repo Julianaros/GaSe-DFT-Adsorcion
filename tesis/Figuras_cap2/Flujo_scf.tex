@@ -1,0 +1,110 @@
+% Color de relleno de los nodos
+\definecolor{cellwhite}{RGB}{245,245,245}
+
+% Escala de grises para bordes y texto: gray10 (casi negro) a gray75 (gris claro)
+\definecolor{gray10}{gray}{0.10}
+\definecolor{gray30}{gray}{0.30}
+\definecolor{gray55}{gray}{0.55}
+\definecolor{gray75}{gray}{0.75}
+
+% Estilos de nodos y flechas
+\tikzset{
+  % Inicio y fin: borde oscuro, trazo grueso
+  term/.style={
+    rectangle, rounded corners=12pt,
+    fill=cellwhite, draw=gray10, line width=1.8pt,
+    minimum width=3.2cm, minimum height=0.7cm,
+    align=center, font=\bfseries\small
+  },
+  % Bloque de proceso: borde gris medio
+  proc/.style={
+    rectangle, rounded corners=4pt,
+    fill=cellwhite, draw=gray30, line width=1.2pt,
+    minimum width=7.0cm, minimum height=1.2cm,
+    align=center, font=\small
+  },
+  % Decisión (rombo): borde oscuro, trazo medio
+  diam/.style={
+    diamond, aspect=2.6,
+    fill=cellwhite, draw=gray10, line width=1.4pt,
+    minimum width=6.5cm, minimum height=1.8cm,
+    align=center, font=\small
+  },
+  % Flechas
+  arr/.style={-{Stealth[length=7pt,width=5pt]}, line width=1.1pt, gray30},
+  % Subtítulo dentro de los nodos
+  sub/.style={font=\scriptsize\itshape, text=gray55}
+}
+
+
+\begin{figure}[h]
+  \vspace{-1cm}
+  \centering
+  \scalebox{0.88}{
+  \begin{tikzpicture}[node distance=1.0cm and 2.5cm]
+
+  % Nodos
+
+  \node[term] (start) {Inicio};
+
+  \node[proc, below=0.9cm of start] (den0)
+    {\textbf{Densidad inicial} $\rho^{(0)}(\mathbf{r})$\\[2pt]
+     {\scriptsize\itshape Superposición de densidades atómicas}};
+
+  \node[proc, below=0.85cm of den0] (veff)
+    {\textbf{Calcular} $V_{\mathrm{eff}}(\mathbf{r})$\\[2pt]
+     {\scriptsize\itshape $V_{\mathrm{ext}}+V_{\mathrm{Hartree}}+V_{\mathrm{xc}}$}};
+
+  \node[proc, below=0.85cm of veff] (ks)
+    {\textbf{Resolver ecuaciones de Kohn-Sham}\\[2pt]
+     {\scriptsize\itshape
+      $\!\left[-\dfrac{1}{2} \nabla^2 +V_{\mathrm{eff}}\right]\!\psi_i
+       =\varepsilon_i\,\psi_i$}};
+
+  \node[proc, below=0.85cm of ks] (rho)
+    {\textbf{Nueva densidad} $\rho^{(n+1)}(\mathbf{r})$\\[2pt]
+     {\scriptsize\itshape
+      $\rho(\mathbf{r})=\displaystyle\sum_i|\psi_i(\mathbf{r})|^2$}};
+
+  \node[diam, below=1.0cm of rho] (conv)
+    {\textbf{¿Convergió?}\\[1pt]
+     {\scriptsize\itshape $|\rho^{(n+1)}-\rho^{(n)}|<\delta$}};
+
+  \node[proc, below=1.0cm of conv] (etot)
+    {\textbf{Calcular energía total} $E[\rho]$\\[2pt]
+     {\scriptsize\itshape Cinética $+$ Hartree $+$ xc $+$ ext}};
+
+  \node[proc, below=0.85cm of etot] (prop)
+    {\textbf{Propiedades del sistema}\\[2pt]
+     {\scriptsize\itshape Estructura de bandas, fuerzas, DOS\ldots}};
+
+  \node[term, below=0.9cm of prop] (end) {Fin};
+
+  % Flujo principal
+
+  \draw[arr] (start)  -- (den0);
+  \draw[arr] (den0)   -- (veff);
+  \draw[arr] (veff)   -- (ks);
+  \draw[arr] (ks)     -- (rho);
+  \draw[arr] (rho)    -- (conv);
+  \draw[arr] (conv)   -- node[right, font=\scriptsize, text=gray30] {Sí} (etot);
+  \draw[arr] (etot)   -- (prop);
+  \draw[arr] (prop)   -- (end);
+
+  % Lazo de retroalimentación: si no converge, se mezcla la densidad y se vuelve a V_eff
+
+  \draw[arr, gray55]
+    (conv.west)
+    -- ++(-1.6,0)
+    |- node[pos=0.25, left, align=center,
+            font=\scriptsize\itshape, text=gray55]
+         {No\\[1pt]Mezclar $\rho$}
+       (veff.west);
+
+
+  \end{tikzpicture}}
+  \caption{Ciclo de autoconsistencia (SCF) en la Teoría del Funcional de la Densidad (DFT)
+           basado en las ecuaciones de Kohn-Sham.}
+  \label{fig:scf-dft}
+\end{figure}
+

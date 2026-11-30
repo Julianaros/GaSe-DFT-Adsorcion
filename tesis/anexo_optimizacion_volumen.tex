@@ -1,0 +1,189 @@
+\epigraph{Los detalles no son los detalles. Los detalles hacen el diseño.}
+         {Charles Eames}
+\label{sec: bulk}
+Como se presentó en la sección \ref{sec: monocapa_GaSe}, el seleniuro de galio (GaSe) en su fase volumétrica es un semiconductor laminar que cristaliza en el grupo espacial $P6_{3}/mmc$ (N$^\circ$ 194, $\beta \text{(2H)}$-polimorfo) con simetría hexagonal. Como se aprecia en la figura \ref{fig:bulk_unitaria}, su celda unitaria contiene ocho átomos distribuidos en capas apiladas a lo largo del eje $c$ con la secuencia característica Se--Ga--Ga--Se. 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.25\linewidth]{Figuras_cap4/estructural/bulk.png}
+    \caption{Celda unitaria de GaSe en volumen.}
+    \label{fig:bulk_unitaria}
+\end{figure}
+
+Al interior de cada capa, los átomos de Ga forman enlaces covalentes Ga--Ga dirigidos a lo largo del eje $c$, mientras que los átomos de Se ocupan las caras externas enlazados covalentemente a los Ga adyacentes. El apilamiento entre capas sucesivas está gobernado por interacciones de van der Waals de baja energía, lo que confiere al material su pronunciada anisotropía y su facilidad para la exfoliación mecánica, características propias de la familia de los materiales laminares del grupo III--VI (véase la figura \ref{fig:tabla_periodica}).
+
+El GaSe puede presentarse en distintos polimorfos ($\beta$, $\varepsilon$, $\gamma$ y $\delta$) según la secuencia de apilamiento entre capas\footnote{Para mayor información, véase la sección \ref{sec: calcogenuros-sistemaGaSe}.}. La fase $\beta$ ($P6_{3}/mmc$, N$^\circ$ 194), obtenida típicamente en cristales crecidos desde el fundido, es la de mayor simetría, con 24 operaciones de simetría y una multiplicidad de sitio de 4; sus capas se relacionan mediante una traslación combinada con una rotación de $60^\circ$.
+
+La optimización estructural del GaSe en volumen fue realizada mediante cálculos DFT con el código \textit{Quantum ESPRESSO}, empleando el funcional de intercambio--correlación GGA-PBE con la corrección semiempírica de \textit{van der Waals DFT-D2 de Grimme} para describir adecuadamente las interacciones intercapa. 
+
+Los parámetros de red obtenidos tras la relajación son $a = 3.804$~\AA{} y $c = 16.923$~\AA{}, con una relación $c/a = 4.448$. La tabla~\ref{tab:parametros_red_bulk} permite situar los resultados obtenidos dentro del panorama más amplio de la literatura. En cuanto al parámetro $a$, todos los cálculos teóricos (independientemente del funcional o método empleado) sobrestiman sistemáticamente el valor experimental, con desviaciones que oscilan entre el $0.6\%$ \cite{Rak2009GaSeDefects} y el $2.1\%$ \cite{Ghalouci2013GaSe}, mientras que el presente trabajo arroja una desviación intermedia de $\sim 1.3\%$. Esta tendencia es inherente al funcional GGA-PBE y refleja su conocida subestimación de las fuerzas de enlace intracapa. En lo que respecta al parámetro $c$, la dispersión entre referencias es notablemente mayor, lo que pone de manifiesto la dificultad de todos los métodos para describir con precisión la distancia intercapa gobernada por interacciones de van der Waals. 
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{X c c c}
+\toprule
+\textbf{Referencia} & \textbf{$a_0$ (\AA)} & \textbf{$c_0$ (\AA)} & \textbf{$c/a$} \\
+\midrule
+Este trabajo (GGA-PBE + DFT-D2) & 3.804 & 16.923 & 4.448 \\
+Teórico \cite{Ghalouci2013GaSe} — GGA & 3.830 & 16.393 & 4.28 \\
+Teórico \cite{Rak2009GaSeDefects} & 3.77--3.80--3.83 & 16.39--16.17--16.29 & --- \\
+Experimental \cite{Whitehouse1978GaSeGrowth} & $3.755 \pm 0.002$ & $15.955 \pm 0.012$ & --- \\
+Experimental \cite{Kuhn1975GaSeStructure} & 3.752--3.755 & 15.95--15.94 & --- \\
+Experimental \cite{DeBlasi1989GaChalcogenides} & $3.74 \pm 0.01$ & $16.10 \pm 0.05$ & --- \\
+\bottomrule
+\end{tabularx}
+\caption{Parámetros de red calculados para el GaSe $\beta$ ($P6_{3}/mmc$, N$^\circ$ 194) comparados con datos experimentales y teóricos previos.}
+\label{tab:parametros_red_bulk}
+\end{table}
+
+Cabe señalar que los tres pares de valores reportados por \cite{Rak2009GaSeDefects} corresponden a distintos pseudopotenciales y aproximaciones dentro del mismo trabajo, lo que explica su variación no monótona entre $a$ y $c$. El valor de $c$ obtenido en este trabajo ($16.923$~\AA{}) es el más alto de la serie, superando tanto el resultado teórico de \cite{Ghalouci2013GaSe} ($16.393$~\AA{}) como la referencia experimental más elevada, la de \cite{DeBlasi1989GaChalcogenides} ($16.10$~\AA{}). Esta sobreestimación con DFT-D2 es coherente con la tendencia conocida de la corrección de Grimme a sobrestimar la contribución atractiva de dispersión, subestimando así la separación entre capas. A pesar de ello, la relación $c/a = 4.448$ obtenida es consistente con los valores de la literatura ($4.25$--$4.28$), confirmando que la geometría global de la celda hexagonal se reproduce satisfactoriamente.
+
+Por otro lado, es importante señalar que la corrección DFT-D2 actúa sobre la geometría de equilibrio pero no modifica el \textit{gap} electrónico, que sigue siendo un resultado del funcional GGA-PBE subyacente.
+
+
+\section{Propiedades electrónicas}
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=.55]{Figuras_Anexo_vol/bandas_pdos_GMKGA.png}
+    \caption{Propiedades electrónicas de GaSe en volumen.}
+    \label{fig:bandasvolumen}
+\end{figure}
+
+La estructura de bandas obtenida se muestra en la figura \ref{fig:bandasvolumen}, junto con la densidad de estados proyectada (PDOS). El GaSe en volumen es un semiconductor no magnético, al igual que en su forma en monocapa, aunque con gap directo en el punto $\Gamma$ con una brecha de $1.12$ eV. El gráfico típicamente mapea la energía a lo largo del camino de alta simetría de la red hexagonal: \(\Gamma \rightarrow M \rightarrow K \rightarrow \Gamma \rightarrow A\). En el eje $c$ (dirección \(\Gamma \rightarrow A\)), la dispersión de las bandas es muy plana, reflejando una masa efectiva alta y un confinamiento casi bidimensional incluso en el volumen \cite{Norkus2020,Eremeev2020}. En el plano basal (dirección \(\Gamma \rightarrow M \rightarrow K)\) las bandas muestran una dispersión más parabólica y pronunciada, lo que indica una alta movilidad de portadores dentro del plano de los enlaces covalentes Se--Ga--Ga--Se \cite{Norkus2020}.
+
+En la proyección de densidad de estados (PDOS), la banda de valencia presenta una contribución orbital de Ga--p y Se--p. Por otro lado, la banda de conducción cerca del nivel de Fermi está compuesta por una hibridación de estados $p$ del Ga y Se junto con los estados $s$ de Ga.
+
+
+\section{Optimización de parámetros}
+
+Antes de calcular la estructura y propiedades electrónicas de la sección anterior, se determinó un conjunto de parámetros computacionales que garantizan la convergencia de los resultados sin incurrir en un costo computacional innecesario (tabla \ref{tab:convergencia_vol}): la energía de corte de las funciones de onda ($E_{\mathrm{cut}}^{\mathrm{wfc}}$), la de la densidad de carga ($E_{\mathrm{cut}}^{\rho}$), y el muestreo de la zona de Brillouin mediante la malla de puntos $\mathbf{k}$. El criterio de convergencia adoptado es que la variación de la energía total entre valores sucesivos del parámetro sea inferior a $1\,\mathrm{meV}$ por celda unitaria. Una vez fijados estos parámetros, se optimizaron los parámetros de red $a$ y $c$ minimizando la energía total, determinando así la geometría de equilibrio empleada en todos los cálculos subsecuentes.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{p{6cm} p{6cm}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor óptimo} \\
+\midrule
+$E_{\text{cut}}^{\text{wfc}}$ & 90 Ry \\
+$E_{\text{cut}}^{\rho}$ & 700 Ry \\
+Malla de puntos $k$ & $12\times12\times12$ (Monkhorst-Pack) \\
+Parámetro de red $a$ & 7.1891 bohr (3.804 Å) \\
+Parámetro de red $c$ & 31.9802 bohr (16.923 Å) \\
+Razón $c/a$ & 4.448 \\
+\bottomrule
+\end{tabular}
+\caption{Parámetros computacionales convergidos para el GaSe en volumen. Los valores de \textit{a} y \textit{c} corresponden al mínimo de energía determinado mediante ajuste cuadrático.}
+\label{tab:convergencia_vol}
+\end{table}
+
+El análisis detallado de la obtención de dichos parámetros se muestra en las subsecciones siguientes.
+
+\subsection{Energía de corte de funciones de onda}
+
+La energía de corte de las funciones de onda ($E_{\mathrm{cut}}^{\mathrm{wfc}}$) determina el tamaño de la base de ondas planas utilizada para expandir los estados electrónicos, y es uno de los parámetros más críticos del cálculo. Se evaluó la energía total del sistema entre $40$ y $100\ \mathrm{Ry}$, manteniendo fijos los demás parámetros.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_vol/ecutwfc_meV.png}
+        \caption{Variación de la energía total $\Delta E$ ($meV$) respecto al valor de referencia más alto.}
+        \label{fig:ecutwfc_meV_vol}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_vol/ecutwfc_1meV.png}
+        \caption{Valor absoluto |$\Delta E$| ($meV$) con el umbral de $1~meV$ indicado.}
+        \label{fig:ecutwfc_1meV_vol}
+    \end{subfigure}
+    \caption{Convergencia de la energía total en función de la energía de corte de la función de onda ($ecutwfc$) para la fase volumétrica de GaSe.}
+    \label{fig:ecutwfc_vol}
+\end{figure}
+
+La energía varía de forma pronunciada en valores bajos --- diferencias del orden de $6000\ \mathrm{meV}$ a $40\ \mathrm{Ry}$ --- y decae rápidamente hasta estabilizarse por debajo de $1\ \mathrm{meV}$ a partir de $\sim 85\ \mathrm{Ry}$, con variaciones sucesivas ya bien por debajo del umbral desde $E_{\mathrm{cut}}^{\mathrm{wfc}} \geq 85\ \mathrm{Ry}$ (figura \ref{fig:ecutwfc_vol}). Se seleccionó $E_{\mathrm{cut}}^{\mathrm{wfc}} = 90\ \mathrm{Ry}$, con un margen de seguridad razonable.
+
+\subsection{Energía de corte de la densidad de carga}
+
+La energía de corte de la densidad de carga ($E_{\mathrm{cut}}^{\rho}$) controla la representación de la densidad electrónica en el espacio recíproco, y debe ser significativamente mayor que $E_{\mathrm{cut}}^{\mathrm{wfc}}$ en pseudopotenciales PAW. Se exploró el rango de $400$ a $900\ \mathrm{Ry}$, manteniendo los demás parámetros fijados a sus valores previamente optimizados.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_vol/ecutrho_meV.png}
+        \caption{Variación de la energía total $\Delta E$ ($meV$) respecto al valor de referencia más alto.}
+        \label{fig:ecutrho_meV_vol}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_vol/ecutrho_1meV.png}
+        \caption{Valor absoluto |$\Delta E$| ($meV$) con el umbral de $1~meV$ indicado.}
+        \label{fig:ecutrho_1meV_vol}
+    \end{subfigure}
+    \caption{Convergencia de la energía total en función de la energía de corte de la densidad de carga ($ecutrho$) para la fase volumétrica de GaSe.}
+    \label{fig:ecutrho_vol}
+\end{figure}
+
+Todas las diferencias resultaron menores a $0.1\ \mathrm{meV}$, y las variaciones sucesivas cayeron por debajo de $0.05\ \mathrm{meV}$ desde $E_{\mathrm{cut}}^{\rho} = 500\ \mathrm{Ry}$ (figura \ref{fig:ecutrho_vol}). Dada esta rápida convergencia y siguiendo la relación típica $E_{\mathrm{cut}}^{\rho}/E_{\mathrm{cut}}^{\mathrm{wfc}} \in [4,8]$ para este tipo de pseudopotencial, se adoptó $E_{\mathrm{cut}}^{\rho} = 700\ \mathrm{Ry}$.
+
+\subsection{Malla de puntos k}
+
+El muestreo de la zona de Brillouin mediante una malla Monkhorst-Pack se evaluó entre $6\times6\times6$ y $14\times14\times14$, manteniendo fijos los parámetros energéticos previamente optimizados.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_vol/kpoints_meV.png}
+        \caption{Variación de la energía total $\Delta E$ ($meV$) respecto al valor de referencia más alto.}
+        \label{fig:kpoint_meV_vol}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_vol/kpoints_1meV.png}
+        \caption{Valor absoluto |$\Delta E$| ($meV$) con el umbral de $1~meV$ indicado.}
+        \label{fig:kpoint_1meV_vol}
+    \end{subfigure}
+    \caption{Convergencia de la energía total en función de la densidad de la malla de Monkhorst-Pack para la fase volumétrica de GaSe.}
+    \label{fig:kpoint_vol}
+\end{figure}
+
+La energía varía $\sim 22\ \mathrm{meV}$ entre $6\times6\times6$ y $8\times8\times8$, cayendo por debajo de $1\ \mathrm{meV}$ desde $10\times10\times10$; la variación entre mallas sucesivas baja del umbral al pasar de $10\times10\times10$ a $12\times12\times12$, y se estabiliza bajo $0.2\ \mathrm{meV}$ para mallas más densas. Se seleccionó la malla $12\times12\times12$ como referencia.
+\newpage
+\subsection{Parámetro de red a}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuras_Anexo_vol/parametro_a.png}
+    \caption{Energía total del sistema en función del parámetro de red $a$, obtenida mediante cálculos de relajación en el intervalo $6.90$--$7.30\ \mathrm{bohr}$. La curva naranja corresponde al ajuste cuadrático cuyo mínimo determina el valor óptimo $a = 7.1891\ \mathrm{bohr}$ (marcado con una línea discontinua y una cruz verde).}
+    \label{fig:a_vol}
+\end{figure}
+
+Una vez establecidos los parámetros de convergencia, se procedió a la optimización del parámetro de red $a$ de la estructura hexagonal (grupo espacial 194). Se realizaron cálculos de relajación para valores de $a$ en el intervalo de $6.90$ a $7.30\ \mathrm{bohr}$, manteniendo fija la razón $c/a$. La energía total en función de $a$ se ajustó mediante el siguiente polinomio cuadrático:
+
+\begin{equation}
+E(a) = 6.4665\,a^2 - 92.9761\,a - 36663.76 \quad [\mathrm{eV}]
+\end{equation}
+
+El mínimo de esta expresión, obtenido analíticamente al derivar respecto a $a$ e igualar a cero, determina el valor óptimo $a = 7.1891\ \mathrm{bohr}$. La curvatura positiva del polinomio confirma que se trata de un mínimo genuino, y el ajuste reproduce fielmente el comportamiento de los datos de relajación en el entorno del punto de equilibrio, validando tanto la calidad del ajuste como la elección del intervalo explorado.
+
+\subsection{Parámetro de red c}
+
+Con el parámetro $a$ fijado en su valor óptimo, se realizó la optimización del parámetro $c$ variándolo en el intervalo de $29.5$ a $33.0\ \mathrm{bohr}$. La energía total en función de $c$ se ajustó mediante el siguiente polinomio cuadrático:
+
+\begin{equation}
+E(c) = 0.015844\,c^2 - 1.013387\,c - 36981.78 \quad [\mathrm{eV}]
+\end{equation}
+
+El mínimo de esta expresión sitúa el valor óptimo en $c = 31.9802\ \mathrm{bohr}$. Cabe señalar que, para valores de $c$ superiores a aproximadamente $31.5\ \mathrm{bohr}$, la energía calculada presenta un comportamiento casi plano con una ligera tendencia al aumento, mientras que el ajuste cuadrático captura con mayor fidelidad la región central de la curva.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuras_Anexo_vol/parametro_c.png}
+    \caption{Energía total del sistema en función del parámetro de red $c$, obtenida mediante cálculos de relajación en el intervalo $29.5$--$33.0\ \mathrm{bohr}$. La curva naranja corresponde al ajuste cuadrático cuyo mínimo determina el valor óptimo $c = 31.9802\ \mathrm{bohr}$ (marcado con una línea discontinua y una cruz verde).}
+    \label{fig:c_vol}
+\end{figure}
+
+La razón de aspecto resultante, $c/a \approx 4.45$, es consistente con los valores reportados en la literatura para este tipo de estructura. Estos parámetros de red optimizados se emplearon en todos los cálculos posteriores.

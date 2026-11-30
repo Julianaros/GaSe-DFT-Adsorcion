@@ -1,0 +1,115 @@
+\epigraph{Esencialmente, todos los modelos son incorrectos, pero algunos son útiles.}
+         {George E. P. Box}
+
+La presente sección describe los aspectos prácticos, metodológicos y numéricos involucrados en la solución computacional del problema para la monocapa de GaSe y los sistemas adsorbato+GaSe. La metodología se organiza en torno a cuatro ejes fundamentales: la selección de parámetros computacionales y pseudopotenciales, la construcción del modelo bidimensional, la definición geométrica de los sitios de adsorción, y el flujo de cálculo implementado en el código de simulación.
+
+\section{Parámetros Computacionales y Pseudopotenciales}
+\label{sec:parametros_pseudopotenciales}
+Todos los cálculos se realizaron con el código \texttt{pw.x} de la suite Quantum ESPRESSO, versión 7.4 \cite{giannozzi2009quantum}. Las ecuaciones de Kohn--Sham se resolvieron en su forma de espín polarizado, con el fin de determinar posibles efectos magnéticos en los sistemas estudiados. Los efectos de intercambio y correlación se incluyeron mediante la parametrización de Perdew, Burke y Ernzerhof (PBE) \cite{perdew1996generalized}, y las interacciones de van der Waals mediante la corrección semiempírica DFT-D2 de Grimme \cite{grimme2006semiempirical}.
+
+ 
+Las interacciones ion--electrón se describieron con el método PAW (sección~\ref{subsubsec:paw}) \cite{Blochl1994,Kresse1999}, empleando conjuntos de datos PAW escalar-relativistas para el funcional PBE de la biblioteca \texttt{pslibrary} (versiones 1.0.0 y 0.3.1, según el elemento). En la tabla~\ref{tab:pseudopotenciales} se identifican los archivos utilizados y los estados tratados explícitamente como valencia. Tanto para el Ga como para el Se se emplearon conjuntos de datos que incluyen la subcapa semicore $3d$ en la valencia y la corrección no lineal de núcleo (sufijo \texttt{dn} en la nomenclatura de \texttt{pslibrary}), con el fin de describir adecuadamente la hibridación Ga--Se y evitar desviaciones en el parámetro de red. Para los metales de transición se emplearon conjuntos de datos que incluyen los estados semicore $3s$ y $3p$ en la valencia (sufijo \texttt{spn}), lo que mejora la descripción de la capa $3d$ y de su polarización de espín, relevante para el cálculo de los momentos magnéticos.
+ 
+\begin{table}[h]
+\centering
+\begin{tabular}{l l l c}
+\toprule
+\textbf{Elemento} & \textbf{Archivo (UPF)} & \textbf{Valencia} & \textbf{$Z_{\text{val}}$} \\
+\midrule
+Ga & \texttt{Ga.pbe-dn-kjpaw\_psl.1.0.0.UPF} & $3d^{10}4s^{2}4p^{1}$ & 13 \\
+Se & \texttt{Se.pbe-dn-kjpaw\_psl.1.0.0.UPF} & $3d^{10}4s^{2}4p^{4}$ & 16 \\
+Cr & \texttt{Cr.pbe-spn-kjpaw\_psl.1.0.0.UPF} & $3s^{2}3p^{6}3d^{5}4s^{1}$ & 14 \\
+Mn & \texttt{Mn.pbe-spn-kjpaw\_psl.0.3.1.UPF} & $3s^{2}3p^{6}3d^{5}4s^{2}$ & 15 \\
+Co & \texttt{Co.pbe-spn-kjpaw\_psl.0.3.1.UPF} & $3s^{2}3p^{6}3d^{7}4s^{2}$ & 17 \\
+Ni & \texttt{Ni.pbe-spn-kjpaw\_psl.1.0.0.UPF} & $3s^{2}3p^{6}3d^{8}4s^{2}$ & 18 \\
+\bottomrule
+\end{tabular}
+\caption{Conjuntos de datos PAW empleados y estados tratados explícitamente como valencia; $Z_{\text{val}}$ es el número de electrones de valencia de cada conjunto.}
+\label{tab:pseudopotenciales}
+\end{table}
+ 
+En todos los cálculos se empleó un ensanchamiento de ocupación de Methfessel--Paxton \cite{methfessel1989high} con $\sigma = 0.01$~Ry, y criterios de convergencia de $10^{-6}$~Ry para la energía total en el ciclo autoconsistente y de $10^{-3}$~Ry/Bohr para las fuerzas en las relajaciones.
+
+\subsection{Parámetros de convergencia: fase volumétrica y monocapa}
+\label{subsec:parametros_vol_mon}
+ 
+La fase volumétrica y la monocapa difieren en dimensionalidad, en el número de átomos por celda y en el muestreo requerido de la zona de Brillouin. Por esta razón, se realizaron convergencias numéricas de los parámetros de forma independiente para cada sistema, con un mismo criterio de variación de la energía total inferior a $1$~meV entre valores sucesivos (anexos~\ref{sec: bulk} y~\ref{sec: Optimizacio_monocapa}). La tabla~\ref{tab:parametros_vol_mon} resume ambos conjuntos. La fase volumétrica se utilizó como referencia estructural y como punto de partida para construir la monocapa. Todos los cálculos de la monocapa prístina y de los sistemas adsorbato+GaSe se realizaron con el conjunto de parámetros de la monocapa.
+ 
+\begin{table}[h]
+\centering
+\begin{tabular}{l c c}
+\toprule
+\textbf{Parámetro} & \textbf{Fase volumétrica} & \textbf{Monocapa y adsorción} \\
+\midrule
+Celda de simulación & primitiva hexagonal (8 átomos) & supercelda $2\times2\times1$ (16 átomos) \\
+$E_{\mathrm{cut}}^{\mathrm{wfc}}$ & 90 Ry & 70 Ry \\
+$E_{\mathrm{cut}}^{\rho}$ & 700 Ry & 600 Ry \\
+Malla de puntos $\mathbf{k}$ & $12\times12\times12$ & $6\times6\times1$ \\
+Parámetro $a$ & 3.804 \AA & 7.480 \AA ~(3.790 \AA ~en primitiva) \\
+Parámetro $c$ & 16.923 \AA & 24 \AA\ (vacío $>19$ \AA) \\
+\bottomrule
+\end{tabular}
+\caption{Parámetros computacionales convergidos para la fase volumétrica y para la monocapa de GaSe. Los detalles de las pruebas de convergencia se presentan en los anexos~\ref{sec: bulk} y~\ref{sec: Optimizacio_monocapa}.}
+\label{tab:parametros_vol_mon}
+\end{table}
+
+
+\section{Modelado de la Fase Prístina (Monocapa)}
+\label{sec:modelado_monocapa}
+
+La monocapa se modeló aislando una tetracapa (secuencia covalente Se--Ga--Ga--Se) mediante corte del plano basal (001) del cristal volumétrico $\beta$-GaSe de referencia (fase $\beta(\text{2H})$, grupo espacial $P6_{3}/mmc$, N$^\circ$ 194)\footnote{Véase el anexo \ref{sec: simetria}.}. Para minimizar las interacciones espurias entre especies adsorbidas y sus imágenes periódicas en los cálculos posteriores, se empleó una supercelda de $2\times2\times1$.
+
+La monocapa se construyó mediante el esquema de \textit{slab} periódico, introduciendo una región de vacío a lo largo del eje $c$ perpendicular al plano. Las pruebas de convergencia (anexo~\ref{sec: Optimizacio_monocapa}) determinaron un parámetro de red $c = 24$~\AA, equivalente a más de 19~\AA\ de vacío efectivo, suficiente para desacoplar las interacciones espurias entre imágenes periódicas adyacentes.
+
+\section{Modelado de Adsorción}
+\label{sec:modelado_adsorcion}
+
+Para evaluar la interacción de los metales de transición (Cr, Mn, Co, Ni) sobre la superficie del GaSe, se colocó un único átomo metálico sobre una de las caras de la supercelda $2\times2\times1$ de la monocapa, lo que emula un recubrimiento superficial de adsorción del $25\%$. Para cada metal se modelaron de manera sistemática tres sitios iniciales de alta simetría:
+\begin{itemize}
+    \item \textbf{Sitio Top-Se ($\text{T}_{\text{Se}}$):} El adsorbato se posiciona directamente sobre un átomo de selenio de la subcapa superior de la lámina.
+    \item \textbf{Sitio Top-Ga ($\text{T}_{\text{Ga}}$):} El metal se alinea verticalmente sobre un átomo de galio perteneciente a la subcapa intermedia inferior.
+    \item \textbf{Sitio Hollow ($\text{H}$):} El adsorbato se ubica en el baricentro del hexágono formado por la proyección de la red en el plano basal, correspondiente al centro de simetría de la cavidad de la red.
+\end{itemize}
+
+Las posiciones atómicas del adsorbato y de los constituyentes de la monocapa se relajaron completamente sin restricciones de simetría. Esto permite observar libremente tanto fenómenos de adsorción superficial (fisisorción y quimisorción) como posibles procesos de penetración o absorción coplanar dentro de la lámina. En la figura~\ref{fig: sistema_adsorcion} se detallan las representaciones geométricas de estos sitios y la métrica utilizada para la distancia de enlace perpendicular.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[a]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap3/sitios-adsorcion/Figure 3.jpg.jpeg}
+        \caption{Vista superior de la superficie de la monocapa donde se indican los puntos de alta simetría $\text{T}_{\text{Ga}}$, $\text{T}_{\text{Se}}$ y $\text{H}$, que serán considerados como sitios de adsorción.}
+        \label{fig:sitios-adsorcion}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[a]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap3/sitios-adsorcion/Figure 4.jpg.jpeg}
+        \caption{La distancia $\text{d}_{\text{ad-layer}}$ es la distancia entre el átomo del metal de transición y la superficie de la monocapa.}
+        \label{fig:Dad-layer}
+    \end{subfigure}
+    \caption{Sitios de adsorción y distancia $\text{d}_{\text{ad-layer}}$.}
+    \label{fig: sistema_adsorcion}
+\end{figure}
+
+\section{Flujo de Cálculo en Quantum ESPRESSO}
+\label{sec:flujo_calculo}
+El flujo de trabajo metodológico se ejecutó en tres etapas sucesivas:
+
+\textbf{1. Fase Volumétrica ($\beta$-GaSe de referencia):}
+\begin{itemize}
+    \item \textbf{Optimización estructural (\textit{vc-relax}):} Se relajaron de manera simultánea las posiciones iónicas y los vectores de la celda unitaria tridimensional para obtener los parámetros de red óptimos en volumen.
+    \item \textbf{Propiedades base:} A partir de la geometría relajada, se ejecutó un cálculo autoconsistente (SCF) seguido de la evaluación de la densidad de estados (DOS) y la estructura de bandas.
+\end{itemize}
+
+\textbf{2. Monocapa Prístina de GaSe:}
+\begin{itemize}
+    \item \textbf{Relajación iónica (\textit{relax}):} Partiendo de la supercelda $2\times2\times1$ con el vacío en el eje $z$, y fijando los parámetros de red laterales obtenidos del volumen, se relajaron internamente las posiciones de los átomos de la lámina hasta que las fuerzas sobre cada ión fueron inferiores a $10^{-3}$~Ry/Bohr.
+    \item \textbf{Evaluación energética y electrónica:} Se ejecutó un cálculo SCF para extraer la energía total (necesaria para calcular las energías de formación, exfoliación y cohesión definidas en el marco teórico), y se proyectaron las bandas a lo largo del camino de alta simetría $\Gamma - M - K - \Gamma$ para evaluar los cambios en la estructura electrónica inducidos por la reducción de dimensionalidad.
+\end{itemize}
+
+\textbf{3. Sistemas de Adsorción (Monocapa + Metales de Transición):}
+\begin{itemize}
+    \item \textbf{Relajación con metales de transición (\textit{relax}):} Con los metales de transición posicionados en los sitios iniciales ($T_{Se}$, $T_{Ga}$, $H$), se relajaron libremente las coordenadas de todo el sistema sin restricciones de simetría, permitiendo encontrar la configuración geométrica de adsorción más estable.
+    \item \textbf{Propiedades electrónicas:} Se calcularon la estructura de bandas y las densidades de estado para los sistemas adsorbato+GaSe.
+\end{itemize}

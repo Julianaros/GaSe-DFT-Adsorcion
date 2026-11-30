@@ -1,0 +1,131 @@
+\epigraph{Mide lo que sea medible y haz medible lo que no lo sea.}
+         {Galileo Galilei}
+\label{sec: Optimizacio_monocapa}
+\section{Optimización de parámetros}
+
+\label{sec:parametros_optimos}
+
+Siguiendo el mismo esquema empleado en la optimización del sistema tridimensional (grupo espacial 194), se llevó a cabo una optimización sistemática de los parámetros fundamentales para la monocapa, evaluando la variación de la energía total por celda unitaria ($\Delta E$) en $\mathrm{meV}$, con un criterio de convergencia cercano de $1\,\mathrm{meV}$ entre pasos consecutivos, que es un umbral suficientemente pequeño para garantizar que los errores numéricos no afecten de manera significativa las propiedades físicas del sistema, manteniendo al mismo tiempo un costo computacional razonable.
+
+Los parámetros sometidos a prueba de convergencia fueron: la energía de corte de la función de onda (\textit{ecutwfc}), la energía de corte de la densidad de carga (\textit{ecutrho}), el parámetro de red en el plano ($a$), el tamaño del vacío en la dirección fuera del plano (parámetro $c$), y la malla de puntos $k$ para el muestreo de la zona de Brillouin.
+
+\subsubsection{Energías de corte (\textit{ecutwfc-ecutrho})}
+\label{sec: Optimizacio_monocapa_energiascorte}
+En la figura \ref{fig:ecutwfc} se muestra la variación de la energía total en función de \texttt{ecutwfc}. Para valores bajos la energía cambia de forma marcada, reflejando una base incompleta; a partir de $\sim 60\,\text{Ry}$ entra en un régimen de convergencia asintótica. Aunque $|\Delta E|$ no cruza estrictamente el umbral de $1\,\text{meV}$ dentro del rango explorado, desde $70\,\text{Ry}$ las variaciones son del orden de fracciones de meV, lo cual se considera suficiente para garantizar la convergencia práctica del sistema. En consecuencia, se selecciona $\textit{ecutwfc} = 70\,\text{Ry}$ como compromiso adecuado entre precisión y eficiencia computacional.
+
+Para la densidad de carga, la figura \ref{fig:ecutrho} muestra un comportamiento similar, aunque con una convergencia más exigente dada la naturaleza del término de densidad electrónica. A partir de $\textit{ecutrho} = 600\,\text{Ry}$ la variación de la energía cae por debajo del umbral de $1\,\text{meV}$, sin cambios significativos ante incrementos adicionales, por lo que se adopta este valor como óptimo.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_mon/Ecutwfc_meV.png}
+        \caption{Variación de la energía total $\Delta E$ ($meV$) respecto al valor de referencia más alto.}
+        \label{fig:ecutwfc_meV}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_mon/Ecutwfc_1meV.png}
+        \caption{Valor absoluto |$\Delta E$| ($meV$) con el umbral de $1~meV$ indicado.}
+        \label{fig:ecutwfc_1meV}
+    \end{subfigure}
+    \caption{Convergencia de la energía total en función de la energía de corte de la función de onda ($ecutwfc$) para la monocapa de GaSe.}
+    \label{fig:ecutwfc}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_mon/Ecutrho_meV.png}
+        \caption{Variación $\Delta E$ ($meV$) respecto al valor de referencia más alto.}
+        \label{fig:ecutrho_meV}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_mon/Ecutrho_1meV.png}
+        \caption{Valor absoluto |$\Delta E$| ($meV$) con el umbral de $1~meV$ indicado.}
+        \label{fig:ecutrho_1meV}
+    \end{subfigure}
+    \caption{Convergencia de la energía total en función de la energía de corte de la densidad de carga (\textit{ecutrho}) para la monocapa de GaSe.}
+    \label{fig:ecutrho}
+\end{figure}
+
+\newpage
+\subsubsection{Parámetro $c$ (vacío)}
+\label{sec: Optimizacio_monocapa_vacio}
+Para modelar un sistema bidimensional dentro de condiciones periódicas tridimensionales, es necesario introducir un vacío suficiente en la dirección perpendicular a la monocapa, evitando así interacciones artificiales entre imágenes periódicas.
+
+La figura \ref{fig:vacio} muestra la convergencia de la energía total en función del parámetro $c$: para valores pequeños, la interacción entre réplicas periódicas produce variaciones apreciables, las cuales se atenúan progresivamente a medida que aumenta el vacío hasta entrar en un régimen de saturación. A partir de $c = 24\,\text{\AA}$, la variación de la energía se acerca al umbral de $1\,\text{meV}$, lo que indica que las interacciones espurias han sido efectivamente suprimidas. Este valor garantiza una representación adecuada de la monocapa como sistema aislado.
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_mon/Parametro_c_meV.png}
+        \caption{Variación $\Delta E$ ($meV$) respecto al valor de referencia más alto.}
+        \label{fig:c_meV}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_mon/Parametro_c_1meV.png}
+        \caption{Valor absoluto |$\Delta E$| ($meV$) con el umbral de $1~meV$ indicado.}
+        \label{fig:c_1meV}
+    \end{subfigure}
+    \caption{Convergencia de la energía total en función del tamaño del vacío (parámetro $c$) en la dirección fuera del plano para la monocapa de GaSe.}
+    \label{fig:vacio}
+\end{figure}
+
+\subsubsection{Malla de puntos k (K-points)}
+\label{sec: Optimizacio_monocapa_kpoints}
+El muestreo de la zona de Brillouin se realizó mediante una malla de Monkhorst--Pack, evaluando la convergencia de la energía total en función de la densidad de puntos $k$.
+
+Como se observa en la figura \ref{fig:kpoints}, mallas poco densas producen variaciones significativas por discretización insuficiente, las cuales disminuyen progresivamente al aumentar la densidad de la malla. A partir de $6 \times 6 \times 1$, la variación de la energía cae por debajo del umbral de $1\,\text{meV}$, indicando un muestreo suficientemente fino. El tercer índice igual a $1$ es consistente con la naturaleza bidimensional del sistema, sin dispersión en la dirección $z$. Esta elección representa un balance adecuado entre precisión y costo computacional.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_mon/k_points_meV.png}
+        \caption{Variación $\Delta E$ ($meV$) respecto al valor de referencia más alto.}
+        \label{fig:kpoints_meV}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_Anexo_mon/k_points_1meV.png}
+        \caption{Valor absoluto |$\Delta E$| ($meV$) con el umbral de $1~meV$ indicado.}
+        \label{fig:kpoints_1meV}
+    \end{subfigure}
+    \caption{Convergencia de la energía total en función de la densidad de la malla de Monkhorst–Pack para la monocapa de GaSe.}
+    \label{fig:kpoints}
+\end{figure}
+
+\subsubsection{Parámetro de red a}
+La determinación del parámetro de red de equilibrio se realizó en dos etapas. Primero, en una exploración de paso grueso, se calculó la energía total para un rango amplio de valores de $a$, identificando la región del mínimo energético mediante un ajuste cuadrático de la forma
+\[
+E(a) = A a^2 + B a + C,
+\]
+cuyo mínimo analítico,
+\[
+a_0 = -\frac{B}{2A},
+\]
+da una estimación inicial del parámetro de red de equilibrio. En esta fase, los coeficientes obtenidos fueron $A = 5.9931\,\text{eV/\AA}^2$, $B = -89.9146\,\text{eV/\AA}$ y $C = -73662.15\,\text{eV}$, arrojando un mínimo inicial en $a_0 = 7.5015\,\text{\AA}$ (figura \ref{fig:parametro_a_grueso}).
+
+En una segunda etapa se refinó el muestreo en torno a este mínimo con un paso más fino (figura \ref{fig:parametro_a_fino}), obteniendo una descripción más precisa de la curvatura de la energía. El ajuste cuadrático en esta fase produjo los coeficientes $A = 5.4514\,\text{eV/\AA}^2$, $B = -81.5630\,\text{eV/\AA}$ y $C = -73694.30\,\text{eV}$, convergiendo al valor de equilibrio $a_0 = 7.4809\,\text{\AA}$.
+
+El valor final, $a_0 = 7.48086\,\text{\AA}$, corresponde a la configuración estructural de mínima energía dentro del marco de la teoría del funcional de la densidad, y representa el equilibrio estructural de la monocapa de GaSe en la supercelda hexagonal convencional empleada.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[scale=.55]{Figuras_Anexo_mon/Parametro_a.png}
+    \caption{Optimización del parámetro de red $a$ de la monocapa de GaSe mediante ajuste cuadrático de la energía total, con una exploración de paso grueso sobre un rango de valores de $a$; el ajuste cuadrático (línea naranja) indica un mínimo inicial en $a_0\approx7.50 \,\text{\AA}$.}
+    \label{fig:parametro_a_grueso}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[scale=.55]{Figuras_Anexo_mon/Parametro_a_refinamiento.png}
+    \caption{Refinamiento en la región de interés ($7.46 \text{–} 7.54\,\text{\AA}$) luego de la exploración con paso grueso; el ajuste de mayor resolución converge al valor de equilibrio $a_0= 7.48086 \,\text{\AA}$.}
+    \label{fig:parametro_a_fino}
+\end{figure}

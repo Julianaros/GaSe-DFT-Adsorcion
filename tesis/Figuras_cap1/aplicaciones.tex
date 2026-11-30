@@ -1,0 +1,45 @@
+\begin{figure}
+\centering
+
+\begin{tikzpicture}[
+  grow'=right,
+  level 1/.style={level distance=5cm, sibling distance=5.5cm},
+  level 2/.style={level distance=5cm, sibling distance=2.0cm},
+  every node/.style={
+    draw=gray!60,
+    rounded corners=4pt,
+    fill=cellwhite,
+    text=black,
+    font=\small\sffamily,
+    align=center,
+    inner sep=6pt,
+    text width=3.8cm
+  },
+  edge from parent/.style={
+    draw=teal!60!black,
+    thick,
+    -
+  }
+]
+
+\node {Aplicaciones y\\Dispositivos}
+  child { node {Optoelectrónica}
+    child { node {Fotodetectores\\autopropulsados} }
+    child { node {Heterouniones\textit{ p-n}\\(GaSe/MoS$_2$)} }
+    child { node {Efecto fotovoltaico} }
+  }
+  child { node {Óptica No Lineal}
+    child { node {Generación de ondas\\Terahertz (THz)} }
+    child { node {Espectroscopía\\de imagen} }
+    child { node {Generación de Segundo Armónico}}
+  }
+  child { node {Electrónica Flexible}
+    child { node {Dispositivos bendables} }
+    child { node {Capacidad de curvatura\\(Strain Engineering)} }
+    child { node {Sintonización de la\\emisión de luz}}
+  };
+
+\end{tikzpicture}
+\caption{Esquema representativo de las principales aplicaciones del GaSe.}
+\label{fig: aplicaciones}
+\end{figure}

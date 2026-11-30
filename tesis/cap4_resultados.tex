@@ -1,0 +1,484 @@
+\epigraph{La física es, en esencia, la ciencia de los patrones: patrones en el tiempo, en el espacio, en la estructura de la materia.}
+         {Philip W. Anderson}
+
+En esta sección se presentan los resultados de los cálculos de las propiedades estructurales y electrónicas de la monocapa prístina de GaSe y de la monocapa con átomos adsorbidos de cromo (Cr), manganeso (Mn), cobalto (Co) y níquel (Ni).
+
+\section{Monocapa de GaSe}
+\label{sec: monocapa_GaSe}
+
+La figura \ref{fig:bulk_gase} presenta las vistas de la celda unitaria y de una supercelda $2\times2$ de este material en volumen, donde se aprecia el apilamiento de las capas Se--Ga--Ga--Se adyacentes a lo largo del eje $c$.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.2\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/estructural/bulk.png}
+        \caption{Celda unitaria (vista lateral)}
+        \label{fig:vol_unit}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.2\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/estructural/bulk_2x2_lateral.png}
+        \caption{Supercelda $2\times2$ (vista lateral)}
+        \label{fig:vol_2x2_lat}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/estructural/bulk_2x2_top.png}
+        \caption{Supercelda $2\times2$ \\(vista superior)}
+        \label{fig:vol_2x2_top}
+    \end{subfigure}
+    \caption{Estructura cristalina del GaSe en volumen.}
+    \label{fig:bulk_gase}
+\end{figure}
+
+Una vez modelada la monocapa mediante el método de terraza periódica, esta presenta la simetría del grupo espacial $P\bar{6}m2$ (N$^\circ$ 187)\footnote{Véase el anexo \ref{sec: simetria} para el detalle de los elementos de simetría de este grupo y del grupo $P6_3/mmc$ del cristal volumétrico.}. En comparación con el cristal volumétrico del polimorfo $\beta (\text{2H})$, perteneciente al grupo espacial $P6_{3}/mmc$ (N$^\circ$ 194), el número de operaciones de simetría se reduce de 24 a 12 y la multiplicidad de sitio de 4 a 2. Esta disminución de simetría se debe a la pérdida de la periodicidad en la dirección $c$, lo que elimina las relaciones de simetría asociadas a la estructura tridimensional. En consecuencia, la noción de polimorfo deja de ser aplicable a una monocapa aislada, puesto que las diferencias entre los polimorfos del GaSe se originan exclusivamente en la secuencia de apilamiento de las capas.
+
+
+\subsection{Propiedades estructurales}
+
+En la figura \ref{fig: distancias_monocapa} se presentan los principales parámetros estructurales que caracterizan la monocapa de GaSe obtenidos una vez finalizado el proceso de relajación.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[scale=0.4]{Figuras_cap4/estructural/monolayer_params.png}
+    \caption{Parámetros estructurales de la monocapa de 1H-GaSe. (Izquierda) Vista lateral de la supercelda $2\times2$, donde se muestran las distancias características $d_{Se-Se}$ (espesor de la monocapa), $d_{Ga-Ga}$ y $d_{Ga-Se}$. (Derecha) Vista superior de la estructura hexagonal, indicando el parámetro de red $a$.}
+    \label{fig: distancias_monocapa}
+\end{figure}
+
+En la tabla \ref{tab:pro-estructural-GaSe-Monocapa}, se listan los parámetros estructurales calculados en este trabajo, junto con los valores reportados por estudios teóricos y experimentales previos.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tabular}{p{3cm} p{2cm} p{2cm} p{2cm} p{2cm} p{2cm}}
+\toprule
+\textbf{Referencia} & \textbf{$a$ (Å)} & \textbf{$d_{Se-Se}$ (Å)} & \textbf{$d_{\mathrm{Ga-Ga}}$ (Å)} & \textbf{$d_{\mathrm{Ga-Se}}$ (Å)} & \textbf{Bandgap (eV)} \\
+\midrule
+Este trabajo & 3.790 & 4.83 & 2.46 & 2.48 & 1.96 \\
+\cite{Ref_1Yagmurcukardes2016GaSe} & 3.75 & 4.82 & -- & 2.47 & 2.18 -- 3.68 \\
+\cite{Ref_2Nitta2020GaSe} & 3.81 & 4.88 & 2.49 & 2.50 & 1.93 \\
+\cite{Ref_3Wang2019MX} & 3.82 & 4.83 & 2.47 & 2.50 & 2.1 \\
+Exp. \cite{Kuhn1975GaSeStructure} & 3.755 & -- & 2.457 & 2.463 & -- \\
+Exp. \cite{Serra2025} & -- & -- & -- & -- & $\sim 3.8 - 4.0$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{Parámetros estructurales y bandgap de la monocapa de GaSe obtenidos en este trabajo junto con valores de estudios teóricos previos y datos experimentales referenciales (cristalografía y espectroscopía EELS).}
+\label{tab:pro-estructural-GaSe-Monocapa}
+\end{table}
+
+El parámetro de red calculado es $a = 3.790\,\text{\AA}$. Este valor se ubica dentro del rango teórico previo (3.75–3.82 \AA) y concuerda con la medición experimental del politipo volumétrico $\delta$ ($a = 3.755\,\text{\AA}$)~\cite{Kuhn1975GaSeStructure}. La ligera dispersión teórica observada refleja la sensibilidad del parámetro de red frente al funcional empleado.
+
+El espesor de la monocapa es $d_{Se-Se} = 4.834\,\text{\AA}$. Las distancias intracapa $d_{\mathrm{Ga-Ga}} = 2.467\,\text{\AA}$ y $d_{\mathrm{Ga-Se}} = 2.488\,\text{\AA}$ coinciden estrechamente con los datos cristalográficos experimentales del material en volumen ($2.457\,\text{\AA}$ y $2.463\,\text{\AA}$)~\cite{Kuhn1975GaSeStructure}. Contrastar los parámetros estructurales de la monocapa prístina de 1H-GaSe  con el material volumétrico es adecuado, ya que la débil interacción intercapa mediada por fuerzas de van der Waals garantiza que los enlaces fuertemente covalentes del interior apenas se vean alterados al aislar la estructura bidimensional. Esto muestra que la parametrización GGA-PBE, junto con las correcciones DFT-D2, reproduce adecuadamente la geometría intrínseca del material.
+
+
+\subsection{Estabilidad energética del sistema}
+La estabilidad energética de la monocapa de GaSe se estudió mediante cálculos de energía de formación y de cohesión.
+
+\subsubsection{Energía de formación}
+
+La energía de formación, calculada mediante la ecuación~\ref{eq: Eformacion}, resultó en
+\begin{align*}
+    E_{\text{form}} &= -2.263 \text{ eV} \approx  -0.1663 \text{ Ry}
+\end{align*}
+
+El valor negativo indica que la síntesis de la monocapa a partir de sus elementos constituyentes es un proceso exotérmico, confirmando la estabilidad energética de la estructura.
+
+\subsubsection{Energía de cohesión}
+
+Usando la ecuación \ref{eq: Ecohesion} se obtuvo la energía de cohesión de:
+
+\begin{align*}
+    E_{\text{coh}} &= -4.728 \text{ eV} \approx  -0.3475 \text{ Ry}
+\end{align*}
+
+Los valores negativos de las energías de formación y de cohesión indican que la monocapa GaSe es energéticamente estable y reflejan la robustez de los enlaces intracapa Ga–Se y Ga–Ga, lo que garantiza la integridad estructural de la monocapa durante los procesos de adsorción.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tabular}{p{2.5cm} p{2.2cm} p{3.0cm} p{3.0cm} p{2.8cm} p{2.5cm}}
+\toprule
+\textbf{Material} & \textbf{Estructura} &
+\textbf{$E_{\mathrm{form}}$ (eV)} &
+\textbf{$E_{\mathrm{coh}}$ (eV)} &
+\textbf{Método} & \textbf{Ref.} \\
+\midrule
+ 
+\textbf{GaSe} & \textbf{$D_{3h}$} &
+\textbf{$-2.263$} &
+\textbf{$-4.728$} &
+\textbf{PBE-D2} &
+\textbf{Este trabajo} \\
+ 
+Grafeno & $D_{6h}$ & -- & $7.730$ & optB88-vdW & \cite{Han2019} \\
+InSe & $D_{3h}$ & -- & $3.543$ & GGA-PBE & \cite{Hu2022} \\
+InS  & $D_{3h}$ & -- & $3.847$ & GGA-PBE & \cite{Hu2022} \\
+GaS  & $D_{3h}$ & -- & $4.158$ & GGA-PBE & \cite{Hu2022} \\
+GeSe & SiTe-type & -- & $4.37$ & GGA-PBE & \cite{Hu2015} \\
+ 
+VSe$_2$  & 1T & $-2.88$ & $15.40$ & GGA-PBE & \cite{Daguer2021} \\
+CrSe$_2$ & 1T & $-2.47$ & $16.46$ & GGA-PBE & \cite{Daguer2021} \\
+MoSe$_2$ & 1T & $-3.31$ & $16.23$ & GGA-PBE & \cite{Daguer2021} \\
+WSe$_2$  & 1T & $-3.98$ & $18.45$ & GGA-PBE & \cite{Daguer2021} \\
+ 
+\bottomrule
+\end{tabular}
+}
+\caption{Comparación de las energías de formación y cohesión de diferentes monocapas bidimensionales. Las definiciones y estados de referencia corresponden a los empleados en cada trabajo.}
+\label{tab:estabilidad-literatura}
+\end{table}
+
+La tabla~\ref{tab:estabilidad-literatura} muestra los valores de las energías de formación y de cohesión calculadas en este trabajo junto con valores teóricos reportados para el grafeno, para otras monocapas de dicalcogenuros de metales de transición (VSe$_2$, CrSe$_2$, MoSe$_2$ y WSe$_2$) y para monocalcogenuros (InSe, InS, GaS y GeSe). Aunque no es posible hacer una comparación numérica directa, debido a que la estructura cristalina y estequiometría son diferentes, vemos que las energías de formación son negativas indicando estabilidad energética o termodinámica de las monocapas. Como referencia, se incluye también la energía de cohesión del grafeno ($7.730$~eV), material bidimensional prototípico. Mientras que el valor de la energía de cohesión calculada en este trabajo se aleja bastante de los reportados para las monocapas de dicalcogenuros, encontramos que es más cercano al de las monocapas de monocalcogenuros, en particular vemos que el valor absoluto de la energía de cohesión (4.728 eV) calculado para la monocapa GaSe se acerca al valor reportado para las monocapas de GaS (4.158 eV) y GeSe (4.37 eV).
+
+\subsubsection{Energía de exfoliación}
+
+La energía de exfoliación, obtenida mediante la ecuación~\ref{eq: Eexfoliacion}, es
+\begin{align*}
+    E_{\text{exf}} &= 28.295 \text{ meV/\AA}^{2} \approx  0.002079 \text{ Ry/\AA}^{2}.
+\end{align*}
+
+Esta cantidad constituye un indicador directo de la viabilidad de obtener monocapas aisladas mediante exfoliación micromecánica.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tabular}{p{2.8cm} p{2.5cm} p{3.0cm} p{3.0cm} p{3.0cm}}
+\toprule
+\textbf{Material} & \textbf{Estructura} &
+\textbf{$E_{\mathrm{exf}}$ (meV/\AA$^2$)} &
+\textbf{Método} &
+\textbf{Ref.} \\
+\midrule
+ 
+\textbf{GaSe} & \textbf{$D_{3h}$} &
+\textbf{$28.295$} &
+\textbf{PBE-D2} &
+\textbf{Este trabajo} \\
+ 
+Grafeno & $D_{6h}$ & $\approx 21$ & PBE-D2 & \cite{jung2018rigorous} \\
+ 
+GeSe & SiTe-type & $16.74$ & GGA-PBE & \cite{Querne2023} \\
+GeSe & Ph-like & $28.74$ & GGA-PBE & \cite{Querne2023} \\
+SnSe & SiTe-type & $16.35$ & GGA-PBE & \cite{Querne2023} \\
+SnSe & Ph-like & $27.77$ & GGA-PBE & \cite{Querne2023} \\
+SnTe & SiTe-type & $17.24$ & GGA-PBE & \cite{Querne2023} \\
+SnTe & Ph-like & $32.23$ & GGA-PBE & \cite{Querne2023} \\
+ 
+VSe$_2$  & 1T & $18.92$ & GGA-PBE  & \cite{Daguer2021} \\
+CrSe$_2$ & 1T & $19.83$ & GGA-PBE  & \cite{Daguer2021} \\
+MoSe$_2$ & 1T & $22.42$ & GGA-PBE  & \cite{Daguer2021} \\
+WSe$_2$  & 1T & $33.85$ & GGA-PBE  & \cite{Daguer2021} \\
+ 
+\bottomrule
+\end{tabular}
+}
+\caption{Comparación de la energía de exfoliación de diferentes materiales bidimensionales.}
+\label{tab:exfoliacion-literatura}
+\end{table}
+
+La tabla~\ref{tab:exfoliacion-literatura} contextualiza este resultado frente al grafeno y a otros materiales bidimensionales reportados en la literatura. Como marco de referencia general, Björkman \textit{et al.} \cite{bjorkman2012van} calcularon las energías de enlace intercapa y de exfoliación de decenas de compuestos laminares y encontraron que, con independencia de su estructura electrónica, la gran mayoría se concentra en el intervalo de $13$--$21$~meV/\AA$^2$, región que incluye al grafito, al nitruro de boro hexagonal y a la mayor parte de los dicalcogenuros de metales de transición; además, mostraron que la energía de exfoliación prácticamente coincide con la energía de enlace intercapa.
+
+Tomando como referencia el grafeno, cuya exfoliación micromecánica está bien establecida \cite{Novoselov2004} y cuya energía de exfoliación con el esquema PBE-D2 es de aproximadamente $21$~meV/\AA$^2$ \cite{jung2018rigorous}, se consideran fácilmente exfoliables los materiales con energías inferiores a este valor y potencialmente exfoliables aquellos con valores superiores pero cercanos.
+
+El valor obtenido para el GaSe ($28.295$~meV/\AA$^2$) supera la referencia del grafeno, aunque es del mismo orden de magnitud y cercano a los de las fases Ph-like de GeSe y SnSe, por lo que la monocapa de GaSe se clasifica como potencialmente exfoliable. Esta comparación es solo aproximada, dado que los trabajos citados difieren en la estructura cristalina, el tipo de enlace interlaminar y el tratamiento de las interacciones de van der Waals.
+
+
+\subsection{Propiedades electrónicas}
+\label{sec: prop.electronicas_monocapa}
+La estructura electrónica de la monocapa prístina de GaSe fue estudiada mediante el cálculo de la estructura de bandas y la densidad de estados (DOS/PDOS), escogiendo el nivel de Fermi como el cero de la energía, presentadas en la figura~\ref{fig:electronic_properties}.
+
+Como se observa en la figura~\ref{fig:bandas_pristine}, el mínimo de la banda de conducción se localiza en $\Gamma$, mientras que el máximo de la banda de valencia se ubica entre los puntos $\Gamma \rightarrow M$ y $K \rightarrow \Gamma$. Esta separación en el espacio recíproco define una brecha de energía indirecta calculada en $E_g = 1.96\,\mathrm{eV}$.
+
+Este resultado es consistente con estudios DFT previos~\cite{Ref_2Nitta2020GaSe, Ref_3Wang2019MX} (1.93 y 2.1 eV, respectivamente), pero difiere marcadamente del valor experimental de $\sim 3.8 - 4.0$ eV medido por EELS\footnote{EELS corresponde a \textit{Electron Energy-Loss Spectroscopy} (espectroscopía de pérdida de energía de electrones), una técnica experimental utilizada para estudiar las excitaciones electrónicas de los materiales mediante la medición de la energía perdida por los electrones al interactuar con la muestra.} para la monocapa~\cite{Serra2025}. Esta discrepancia es una consecuencia sistemática de la aproximación GGA al modelar el potencial de correlación e intercambio $V_{xc}$. A diferencia de la formulación exacta del problema de muchos cuerpos, donde se excluye explícitamente la autointeracción (ecuación \ref{eq: potencial_ee}), los funcionales semi-locales no logran cancelar de forma perfecta la repulsión espuria de un electrón consigo mismo. Este error, sumado a la omisión de la discontinuidad de la derivada en el potencial $V_{xc}$, restringe matemáticamente la amplitud de la brecha teórica frente a las excitaciones ópticas reales.
+
+La banda de conducción más baja presenta una curvatura pronunciada en torno a $\Gamma$, favorable para la movilidad de portadores de carga. Por su parte, las bandas de valencia en la región próxima al VBM muestran múltiples bandas cercanas en energía, lo que es indicativo de una alta densidad de estados en el borde superior de la banda de valencia. La proximidad energética entre estas bandas las hace susceptibles a perturbaciones externas: una deformación mecánica, un campo eléctrico, o la adsorción de un átomo metálico pueden levantar esta degeneración y modificar el carácter del borde de banda \cite{Xiao2019,Cao2015}, tal como se discute más adelante para los sistemas de adsorción con Cr, Mn, Co y Ni.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.44\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/monocapa-electronico/Bandas.jpeg}
+        \caption{Estructura de bandas.}
+        \label{fig:bandas_pristine}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/monocapa-electronico/DOS.png}
+        \caption{Densidad de estados total y parcial (PDOS).}
+        \label{fig:dos_pristine}
+    \end{subfigure}
+    \caption{Propiedades electrónicas de la monocapa prístina de GaSe.}
+    \label{fig:electronic_properties}
+\end{figure}
+
+La figura ~\ref{fig:dos_pristine} muestra la DOS/PDOS, la simetría perfecta entre los canales \textit{espín arriba} (mitad superior) y \textit{espín abajo} (mitad inferior) es consistente con la ausencia de magnetización en el sistema prístino.
+
+En la región de la banda de valencia, comprendida entre $-6$ eV y el nivel de Fermi, los estados dominantes corresponden a los orbitales $\mathrm{Se-}\,2p$ (azul) y $\mathrm{Ga-}\,2p$ (rojo), con una contribución menor pero no despreciable de los orbitales $\mathrm{Ga-}\,1s$ (verde). Los estados $\mathrm{Se-}\,1s$ (magenta) presentan una contribución prácticamente nula en esta región energética, consistente con el hecho de que los electrones $1s$ del Se se encuentran fuertemente ligados al núcleo y no participan activamente en la química del enlace. Se observa además que los orbitales $\mathrm{Se-}\,2p$ dominan toda la región de la banda de valencia, lo cual es físicamente consistente con la mayor electronegatividad del Se ($\chi = 2.55$) respecto al Ga ($\chi = 1.81$) en la escala de Pauling.
+
+\section{Adsorción de Cr en la monocapa GaSe}
+
+Para identificar la configuración de adsorción más estable del Cr sobre la monocapa de GaSe, se calculó la energía de adsorción en cada uno de los tres sitios de alta simetría considerados en este trabajo y descritos en la sección \ref{sec:modelado_adsorcion} ($\text{T}_{\text{Ga}}$, $\text{T}_{\text{Se}}$ y $\text{H}$), permitiendo la relajación completa de las posiciones atómicas en cada caso.
+
+En la tabla \ref{tab:Cr-Ead} se listan los valores de los principales parámetros estructurales descritos en la figura \ref{fig: distancias_monocapa} obtenidos una vez finalizado el proceso de optimización, para la adsorción de un átomo de cromo sobre la monocapa en cada uno de los sitios de alta simetría. Adicionalmente, se muestran la distancia vertical del átomo de Cr al plano superior de la monocapa $d_{ad-layer}$ (figura \ref{fig: sistema_adsorcion}), la energía de adsorción calculada con la ecuación \ref{eq:E-ads} y la magnetización.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tabular}{p{3cm} p{1cm} p{1cm} p{2cm} p{2cm} p{2cm} p{2cm} p{1cm}}
+\toprule
+\textbf{Sistema} & \textbf{$a$ (\AA)} & \textbf{$h$ (\AA)} & 
+\textbf{$d_{\mathrm{Ga-Ga}}$ (\AA)} & \textbf{$d_{\mathrm{Ga-Se}}$ (\AA)} & 
+\textbf{$d_{\mathrm{Ad-Layer}}$ (\AA)} & \textbf{$E_{\mathrm{ads}}$ (eV)} & 
+\textbf{MagT ($\mu_{B}$)} \\
+\midrule
+P-GaSe & 3.790 & 4.830 & 2.460 & 2.480 & -- & -- & 0.000 \\
+Cr-GaSe ($\mathrm{T}_{\mathrm{Se}}$) & 3.790 & 4.810 & 2.430 & 2.492 & 2.510 & -1.160 & 4.00 \\
+Cr-GaSe ($\mathrm{T}_{\mathrm{Ga}}$) & 3.986 & 5.310 & 2.330 & 2.530 & 0.000 & -0.961 & 3.320 \\
+Cr-GaSe ($\mathrm{H}$) & 3.722 & 4.880 & 2.440 & 2.390 & 1.640 & -0.664 & 4.23 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Parámetros estructurales, energía de adsorción y momento magnético total 
+para la adsorción de Cr sobre la monocapa de GaSe en distintas configuraciones.}
+\label{tab:Cr-Ead}
+\end{table}
+
+Los cálculos de la energía de adsorción muestran que el sitio $\text{T}_{\text{Se}}$ resulta el más favorable, con $E_{\text{ads}} = -1.160\,\text{eV}$, seguido por $\text{T}_{\text{Ga}}$ con $-0.961\,\text{eV}$, mientras que el sitio $\text{H}$ es el menos favorable con $-0.664\,\text{eV}$.
+
+Desde el punto de vista estructural, la adsorción en $\text{T}_{\text{Se}}$ y $\text{H}$ produce ligeras variaciones sobre los parámetros de red y las distancias interatómicas respecto a la monocapa prístina. Sin embargo, la configuración $\text{T}_{\text{Ga}}$ presenta un comportamiento cualitativamente distinto donde la distancia $\text{d}_{\text{ad-layer}} = 0.000\,\text{\AA}$ indica que el átomo de Cr no permanece sobre la superficie sino que queda sobre el mismo plano de los átomos de Se, lo que corresponde a un proceso de absorción\footnote{Nótese la diferencia entre absorción y adsorción. La absorción describe la incorporación de especies en el volumen de un material, implicando difusión hacia el interior de la red. En contraste, la adsorción corresponde a la fijación de dichas especies en la superficie del material mediante interacciones físicas (fisisorción) o químicas (quimisorción), sin penetrar significativamente en el volumen.} en lugar de adsorción superficial. Este hecho se acompaña de una perturbación considerable en los parámetros estructurales, donde $a$ aumenta de $3.790\,\text{\AA}$ a $3.986\,\text{\AA}$ y $h$ pasa de $4.830\,\text{\AA}$ a $5.310\,\text{\AA}$, reflejando una expansión significativa de la celda unitaria inducida por la incorporación del átomo metálico.
+
+En cuanto al momento magnético total, todos los sitios de adsorción inducen una magnetización apreciable en el sistema, ausente en la monocapa prístina ($0.000\,\mu_B$). El sitio $\text{H}$ presenta el mayor valor con $4.23\,\mu_B$, seguido por $\text{T}_{\text{Se}}$ con $4.00\,\mu_B$, mientras que $\text{T}_{\text{Ga}}$ exhibe el valor más bajo, $3.320\,\mu_B$.
+
+\subsection{Propiedades electrónicas}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[a]{0.44\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/adsorcion/DOS-Cr-GaSe-PSe.png}
+        \caption{Densidad de estados total y parcial (PDOS)}
+        \label{fig:DOS-Cr-GaSe-TSe}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[a]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/adsorcion/bands-Cr-GaSe-PSe.png}
+        \caption{Estructura de bandas}
+        \label{fig:bands-Cr-GaSe-TSe}
+    \end{subfigure}
+    \caption{Propiedades electrónicas de la monocapa con Cr adsorbido en la 
+    posición $\text{T}_\text{Se}$}
+\end{figure}
+
+En la figura \ref{fig:DOS-Cr-GaSe-TSe} se muestran las DOS total y parcial para la monocapa de GaSe con un átomo de Cr adsorbido en el sitio energéticamente más favorable $\text{T}_\text{Se}$. Se puede observar que, debido a la adsorción del átomo de Cr, la monocapa pierde su comportamiento semiconductor y adquiere un carácter medio metálico (half-metallic).
+Adicionalmente, hay una asimetría entre los estados con espín arriba y espín abajo, lo cual es una consecuencia de las propiedades magnéticas generadas por la adsorción del Cr, con momento magnético total de $4.00 \,\mu_B / cell$, el cual proviene principalmente de los orbitales d del átomo de Cr, con una mínima contribución de los átomos de Ga y Se.
+
+En la figura \ref{fig:bands-Cr-GaSe-TSe} se muestra la estructura de bandas de la monocapa con un átomo de Cr adsorbido en el sitio $\text{T}_{\text{Se}}$. La estructura de bandas confirma el carácter medio metálico del sistema Cr+GaSe, debido a que los estados con espín arriba son metálicos, mientras que los estados con espín abajo son semiconductores.
+
+
+\section{Adsorción de Mn en la monocapa GaSe}
+
+La tabla \ref{tab:Mn-Ead} muestra los parámetros estructurales y energías de adsorción obtenidos para el Mn tras la optimización geométrica. Nuevamente el sitio $\text{T}_{\text{Se}}$ resulta el más favorable en términos de estabilidad energética, con $E_{\text{ads}} = -1.266\,\text{eV}$, seguido por el sitio $\text{H}$ con $-0.848\,\text{eV}$, mientras que $\text{T}_{\text{Ga}}$ es el menos favorable con $-0.526\,\text{eV}$.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tabular}{p{3cm} p{1cm} p{1cm} p{2cm} p{2cm} p{2cm} p{2cm} p{1cm}}
+\toprule
+\textbf{Sistema} & \textbf{$a$ (\AA)} & \textbf{$h$ (\AA)} & 
+\textbf{$d_{\mathrm{Ga-Ga}}$ (\AA)} & \textbf{$d_{\mathrm{Ga-Se}}$ (\AA)} & 
+\textbf{$d_{\mathrm{Ad-Layer}}$ (\AA)} & \textbf{$E_{\mathrm{ads}}$ (eV)} & 
+\textbf{MagT ($\mu_{B}$)} \\
+\midrule
+P-GaSe & 3.790 & 4.830 & 2.460 & 2.480 & -- & -- & 0.000 \\
+Mn-GaSe ($\mathrm{T}_{\mathrm{Se}}$) & 3.794 & 4.899 & 2.433 & 2.509 & 2.694 & -1.266 & 3.00 \\
+Mn-GaSe ($\mathrm{T}_{\mathrm{Ga}}$) & 3.906 & 5.279 & 2.337 & 2.538 & 0.000 & -0.526 & 3.150 \\
+Mn-GaSe ($\mathrm{H}$) & 3.834 & 4.902 & 2.492 & 2.491 & 1.786 & -0.848 & 3.304 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Parámetros estructurales, energía de adsorción y momento magnético total 
+para la adsorción de Mn sobre la monocapa de GaSe en distintas configuraciones.}
+\label{tab:Mn-Ead}
+\end{table}
+
+Desde el punto de vista estructural, las configuraciones $\text{T}_{\text{Se}}$ y $\text{H}$ producen modificaciones moderadas respecto a la monocapa prístina. Por su parte, en el sitio $\text{T}_{\text{Ga}}$ se observa nuevamente la penetración del adátomo hacia el plano de calcógenos ($\text{d}_{\text{ad-layer}} = 0.000\,\text{\AA}$), lo que confirma que la absorción coplanar prevalece sobre la adsorción superficial en este sitio. Este proceso induce, al igual que en el Cr, una expansión considerable de la celda unitaria ($a = 3.906\,\text{\AA}$ y $h = 5.279\,\text{\AA}$).
+
+En cuanto al momento magnético total, la adsorción de Mn induce magnetización en todos los sitios considerados. El sitio $\text{H}$ es el que exhibe el valor más elevado con $3.304\,\mu_B$, seguido por $\text{T}_{\text{Ga}}$ con $3.150\,\mu_B$. El sitio $\text{T}_{\text{Se}}$ muestra el valor más bajo, $3.00\,\mu_B$.
+
+\subsection{Propiedades electrónicas}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[a]{0.44\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/adsorcion/PDOSMn.jpeg}
+        \caption{Densidad de estados total y parcial (PDOS).}
+        \label{fig:DOS-Mn-GaSe-TSe}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[a]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/adsorcion/bands-Mn-GaSe-PSe.png}
+        \caption{Estructura de bandas}
+        \label{fig:bands-Mn-GaSe-TSe}
+    \end{subfigure}
+    \caption{Propiedades electrónicas de la monocapa con Mn adsorbido en la 
+    posición $\text{T}_\text{Se}$}
+\end{figure}
+
+En la figura \ref{fig:DOS-Mn-GaSe-TSe} se muestran las DOS total y parcial para la monocapa de GaSe con un átomo de Mn adsorbido en el sitio energéticamente más favorable $\text{T}_\text{Se}$. Se puede observar que, debido a la adsorción del átomo de Mn, la monocapa pierde su comportamiento semiconductor y adquiere un carácter medio metálico.
+Adicionalmente, hay una asimetría entre los estados con espín arriba y espín abajo, lo cual es una consecuencia de las propiedades magnéticas generadas por la adsorción del Mn, con momento magnético total de $3.00 \,\mu_B / cell$, el cual proviene principalmente del átomo de Mn, con una mínima contribución de los átomos de Ga y Se.
+
+
+En la figura \ref{fig:bands-Mn-GaSe-TSe} se muestra la estructura de bandas de la monocapa con átomo de Mn adsorbido en el sitio $\text{T}_{\text{Se}}$. La estructura de bandas confirma el carácter medio metálico del sistema Mn+GaSe, debido a que los estados con espín arriba son metálicos, mientras que los estados con espín abajo son semiconductores.
+
+\section{Adsorción de Co en la monocapa GaSe}
+
+La tabla \ref{tab:Co-Ead} muestra los parámetros estructurales luego de la optimización geométrica para la adsorción de Co. En términos de estabilidad energética, el sitio $\text{T}_{\text{Se}}$ resulta nuevamente el más favorable, con $E_{\text{ads}} = -2.192\,\text{eV}$, valor notablemente más negativo que los obtenidos para Cr y Mn en el mismo sitio, lo que sugiere una interacción especialmente fuerte del Co con la superficie. Le sigue el sitio $\text{H}$ con $-1.124\,\text{eV}$, mientras que $\text{T}_{\text{Ga}}$ es el menos favorable con $-0.974\,\text{eV}$.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tabular}{p{3cm} p{1cm} p{1cm} p{2cm} p{2cm} p{2cm} p{2cm} p{1cm}}
+\toprule
+\textbf{Sistema} & \textbf{$a$ (\AA)} & \textbf{$h$ (\AA)} & 
+\textbf{$d_{\mathrm{Ga-Ga}}$ (\AA)} & \textbf{$d_{\mathrm{Ga-Se}}$ (\AA)} & 
+\textbf{$d_{\mathrm{Ad-Layer}}$ (\AA)} & \textbf{$E_{\mathrm{ads}}$ (eV)} & 
+\textbf{MagT ($\mu_{B}$)} \\
+\midrule
+P-GaSe & 3.790 & 4.830 & 2.460 & 2.480 & -- & -- & 0.000 \\
+Co-GaSe ($\mathrm{T}_{\mathrm{Se}}$) & 3.792 & 4.770 & 2.432 & 2.508 & 2.537 & -2.192 & 1.000 \\
+Co-GaSe ($\mathrm{T}_{\mathrm{Ga}}$) & 3.946 & 5.171 & 2.363 & 2.584 & 0.000 & -0.974 & 1.120 \\
+Co-GaSe ($\mathrm{H}$) & 3.890 & 4.928 & 2.432 & 2.512 & -0.340 & -1.124 & 1.170 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Parámetros estructurales, energía de adsorción y momento magnético total 
+para la adsorción de Co sobre la monocapa de GaSe en distintas configuraciones.}
+\label{tab:Co-Ead}
+\end{table}
+
+La configuración $\text{T}_{\text{Se}}$ produce modificaciones moderadas respecto a la monocapa prístina. En contraste, el sitio $\text{T}_{\text{Ga}}$ mantiene la tendencia sistemática de absorción observada en los metales anteriores ($\text{d}_{\text{ad-layer}} = 0.000\,\text{\AA}$), acompañada de su respectiva distorsión estructural ($a = 3.946\,\text{\AA}$ y $h = 5.171\,\text{\AA}$). Adicionalmente, el sitio $\text{H}$ presenta un comportamiento particular en este sistema: la distancia negativa $\text{d}_{\text{ad-layer}} = -0.340\,\text{\AA}$ indica que el átomo de Co no solo se absorbe, sino que se desplaza hacia el interior de la monocapa, ubicándose de forma intersticial dentro de la monocapa.
+
+En cuanto al momento magnético total, la adsorción de Co induce magnetización en todos los sitios, aunque con valores significativamente más bajos que los observados para Cr y Mn. El sitio $\text{H}$ presenta el mayor valor con $1.170\,\mu_B$, seguido por $\text{T}_{\text{Ga}}$ y $\text{T}_{\text{Se}}$ con $1.120\,\mu_B$ y $1.000\,\mu_B$, respectivamente. A pesar de presentar el menor momento magnético, el sitio $\text{T}_{\text{Se}}$ constituye la configuración preferida para la adsorción de Co, al ser energéticamente el más favorable entre los tres sitios evaluados.
+
+\subsection{Propiedades electrónicas}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[a]{0.44\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/adsorcion/PDOSCo.jpeg}
+        \caption{Densidad de estados total y parcial (PDOS).}
+        \label{fig:DOS-Co-GaSe-TSe}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[a]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/adsorcion/bands-Co-GaSe-PSe.png}
+        \caption{Estructura de bandas}
+        \label{fig:bands-Co-GaSe-TSe}
+    \end{subfigure}
+    \caption{Propiedades electrónicas de la monocapa con Co adsorbido en la 
+    posición $\text{T}_\text{Se}$}
+    \label{fig: GaSe-Co}
+\end{figure}
+
+En la figura \ref{fig:DOS-Co-GaSe-TSe} se muestran las DOS total y parcial para la monocapa de GaSe con un átomo de Co adsorbido en el sitio energéticamente más favorable $\text{T}_{\text{Se}}$. Se puede observar que, debido a la adsorción del átomo de Co, la monocapa pierde su comportamiento semiconductor. Adicionalmente, hay una asimetría entre los estados con espín arriba y espín abajo, lo cual es consecuencia de las propiedades magnéticas generadas por la adsorción del Co, con momento magnético total de $1.00\,\mu_B$/cell, el cual proviene principalmente del adatomo, con una mínima contribución de los átomos de Ga y Se.
+
+El canal de espín abajo (líneas rojas) presenta bandas que cruzan $E_{\text{f}}$ a lo largo de los caminos $\Gamma \rightarrow M$ y $K \rightarrow \Gamma$, confirmando su carácter metálico. En contraste, el canal de espín arriba (líneas negras) presenta una brecha absoluta de energía de aproximadamente $0.8\,\text{eV}$, sin estados físicos disponibles para la conducción.
+
+La coexistencia de un canal semiconductor y uno metálico define al sistema como medio metálico, dotando a la monocapa de una polarización de espín del 100\% en la región de conducción. Una característica clave de este régimen es la banda de espín abajo casi plana que cruza $E_{\text{f}}$, cuyo pico correspondiente en el PDOS revela electrones fuertemente localizados provenientes de los orbitales $d$ del Co.
+
+
+\section{Adsorción de Ni en la monocapa GaSe}
+
+La tabla \ref{tab:Ni-Ead} muestra los parámetros estructurales luego de la optimización geométrica para la adsorción de Ni. En términos de estabilidad energética, el sitio $\text{T}_{\text{Se}}$ resulta el más favorable, con $E_{\text{ads}} = -2.685\,\text{eV}$, valor que supera en módulo al obtenido para Co en el mismo sitio ($-2.192\,\text{eV}$) y constituye la adsorción más fuerte entre los cuatro metales estudiados. Le sigue $\text{T}_{\text{Ga}}$ con $-1.921\,\text{eV}$, mientras que el sitio $\text{H}$ es el menos favorable con $-1.262\,\text{eV}$.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tabular}{p{3cm} p{1cm} p{1cm} p{2cm} p{2cm} p{2cm} p{2cm} p{1cm}}
+\toprule
+\textbf{Sistema} & \textbf{$a$ (\AA)} & \textbf{$h$ (\AA)} & 
+\textbf{$d_{\mathrm{Ga-Ga}}$ (\AA)} & \textbf{$d_{\mathrm{Ga-Se}}$ (\AA)} & 
+\textbf{$d_{\mathrm{Ad-Layer}}$ (\AA)} & \textbf{$E_{\mathrm{ads}}$ (eV)} & 
+\textbf{MagT ($\mu_{B}$)} \\
+\midrule
+P-GaSe & 3.790 & 4.830 & 2.460 & 2.480 & -- & -- & 0.000 \\
+Ni-GaSe ($\mathrm{T}_{\mathrm{Se}}$) & 3.789 & 4.750 & 2.385 & 2.510 & 2.760 & -2.685 & 1.726 \\
+Ni-GaSe ($\mathrm{T}_{\mathrm{Ga}}$) & 3.982 & 5.136 & 2.371 & 2.572 & 0.000 & -1.921 & 1.276 \\
+Ni-GaSe ($\mathrm{H}$) & 3.811 & 4.908 & 2.441 & 2.492 & 1.821 & -1.262 & 1.578 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Parámetros estructurales, energía de adsorción y momento magnético total 
+para la adsorción de Ni sobre la monocapa de GaSe en distintas configuraciones.}
+\label{tab:Ni-Ead}
+\end{table}
+
+Desde el punto de vista estructural, la configuración $\text{T}_{\text{Se}}$ produce ligeras perturbaciones sobre la monocapa, con el parámetro $a$ prácticamente inalterado ($3.789\,\text{\AA}$) y una ligera reducción del espesor a $h = 4.750\,\text{\AA}$. Por otro lado, la configuración $\text{T}_{\text{Ga}}$ exhibe la misma inestabilidad superficial observada en el resto de la serie de transición, decantándose inevitablemente hacia la absorción en el plano superior de selenio ($a = 3.982\,\text{\AA}$ y $h = 5.136\,\text{\AA}$). El sitio $\text{H}$, en cambio, recupera el comportamiento de adsorción superficial convencional con $\text{d}_{\text{ad-layer}} = 1.821\,\text{\AA}$ y modificaciones estructurales moderadas.
+
+\subsection{Propiedades electrónicas}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[a]{0.44\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/adsorcion/PDOSNi.jpeg}
+        \caption{Densidad de estados total y parcial (PDOS).}
+        \label{fig:GaSe-Ni_PDOS}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[a]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figuras_cap4/adsorcion/Ni_Bandas.png}
+        \caption{Estructura de bandas}
+        \label{fig:GaSe-Ni_bandas}
+    \end{subfigure}
+    \caption{Propiedades electrónicas de la monocapa con Ni adsorbido en la 
+    posición $\text{T}_\text{Se}$}
+    \label{fig: GaSe-Ni}
+\end{figure}
+
+En la figura \ref{fig:GaSe-Ni_PDOS} se muestra la densidad de estados total y proyectada (PDOS) para la monocapa de GaSe con un átomo de Ni adsorbido en la posición $\text{T}_{\text{Se}}$. La monocapa de GaSe pierde su naturaleza semiconductora debido a la adsorción del átomo de Ni, adquiriendo un comportamiento metálico. La asimetría entre ambos canales de espín confirma un estado fundamental magnético. En el PDOS se aprecia que los orbitales $d$ del Ni constituyen la contribución dominante, donde los estados del canal de espín abajo se encuentran fuertemente localizados cerca del nivel de Fermi.
+
+La figura \ref{fig:GaSe-Ni_bandas} muestra la estructura de bandas de la monocapa con átomo de Ni adsorbido en el sitio $\text{T}_{\text{Se}}$. La estructura de bandas confirma el carácter metálico del sistema Ni+GaSe, debido a que tanto los estados con espín arriba como los estados con espín abajo son metálicos.
+
+\section{Análisis comparativo y Tendencias de Adsorción}
+
+A partir de la caracterización individual de la monocapa de GaSe frente a la adsorción de los metales de transición $3d$ (Cr, Mn, Co, Ni), es posible extraer tendencias físicas fundamentales que gobiernan la interacción entre estos adsorbatos y la monocapa. Estas tendencias se pueden analizar desde tres ejes principales: la estabilidad energética y estructural, el cambio del momento magnético y la transición en el comportamiento electrónico.
+
+\subsection{Tendencias estructurales y energéticas}
+
+Los cálculos de energía de adsorción revelan un patrón de preferencia espacial. Para los cuatro metales estudiados, el sitio $\text{T}_{\text{Se}}$ constituye la configuración energéticamente más estable para la adsorción superficial. Un resultado similar fue obtenido por \cite{LIN2018131} en su estudio de la adsorción de metales de transición sobre la monocapa de sulfuro de galio (GaS), encontrando que el sitio energéticamente favorable para la adsorción de Cr, Mn, Co y Ni es el sitio Ts (encima del átomo de azufre). Por el contrario, el sitio $\text{T}_{\text{Ga}}$ presenta una inestabilidad superficial intrínseca: independientemente del átomo del metal de transición que se vaya a adsorber, la relajación geométrica conduce invariablemente a un fenómeno de absorción coplanar ($\text{d}_{\text{ad-layer}} \approx 0.000\,\text{\AA}$), donde para cada átomo adsorbido este queda contenido en el plano superior de la monocapa, forzando una expansión de la red cristalina ($a \sim 3.9\,\text{\AA}$ frente a los $3.789\,\text{\AA}$ de la monocapa prístina).
+
+Fijando la atención en la configuración estable ($\text{T}_{\text{Se}}$), se observa una clara tendencia en la fuerza del enlace. La magnitud de la energía de adsorción se incrementa paulatinamente a medida que aumenta el número atómico de los metales de transición $3d$ estudiados (Cr, Mn, Co, Ni): Cr ($-1.160\,\text{eV}$) $\rightarrow$ Mn ($-1.266\,\text{eV}$) $\rightarrow$ Co ($-2.192\,\text{eV}$) $\rightarrow$ Ni ($-2.685\,\text{eV}$).
+
+Este incremento indica que los metales más tardíos de la serie 3$d$ (Co, Ni) forman una interacción adsorbato-superficie significativamente más fuerte que los metales centrales (Cr, Mn). Esta mayor estabilidad es coherente con lo observado en los perfiles de densidad de estados (PDOS), donde la inserción de metales como el Ni induce una profunda reestructuración de los niveles electrónicos en la banda de valencia, reflejando una interacción fuertemente ligante con la monocapa.
+
+\subsection{Evolución del momento magnético}
+
+La monocapa prístina de GaSe es no magnética ($0.000\,\mu_B$). La adsorción de los metales de transición evaluados induce una magnetización neta en el sistema. 
+
+Se observa una clara transición entre dos regímenes: los metales ubicados hacia el centro de la serie de transición inducen momentos magnéticos de gran magnitud, registrando $4.00\,\mu_B$ para el Cr ($3d^5 4s^1$)\footnote{Las configuraciones indicadas corresponden a la capa de valencia externa del átomo aislado en su estado fundamental. Los estados semicore $3s^2 3p^6$, incluidos en los conjuntos de datos PAW empleados (tabla~\ref{tab:pseudopotenciales}), están completamente ocupados y no contribuyen al momento magnético.} y $3.00\,\mu_B$ para el Mn ($3d^5 4s^2$) en su sitio más estable ($\text{T}_{\text{Se}}$). Por el contrario, a medida que se avanza hacia el final de la serie, el momento magnético decae a $1.00\,\mu_B$ para el Co ($3d^7 4s^2$) y $1.726\,\mu_B$ para el Ni ($3d^8 4s^2$).
+
+El origen de esta magnetización en todos los sistemas se atribuye principalmente al orbital $d$ del metal de transición adsorbido, cuya ocupación parcial y desigual entre los canales de espín, favorecida por la hibridación con los estados de la monocapa, da lugar a la polarización de espín del sistema. Esta polarización se refleja, a su vez, en la asimetría observada entre las poblaciones de espín arriba y espín abajo en los perfiles PDOS. La aparente fluctuación en la tendencia entre el Co y el Ni muestra que el momento magnético del sistema no se rige por un simple conteo de electrones atómicos aislados, sino que el magnetismo final es el resultado directo de cómo dichos estados $d$ interactúan, se redistribuyen energéticamente y se ocupan al hibridarse con el entorno electrónico de la superficie de GaSe.
+
+\subsection{Transición electrónica (de semiconductor a metálico o medio metálico)}
+
+La adsorción de los cuatro metales de transición estudiados cierra por completo la brecha de energía original de la monocapa semiconductora ($E_g = 1.96\,\text{eV}$), induciendo estados fuertemente localizados de carácter $d$ dentro de la región antes prohibida. Sin embargo, la topología de las bandas cerca del nivel de Fermi no es uniforme entre los cuatro sistemas, y permite distinguir dos regímenes electrónicos claramente diferenciados:
+
+\begin{itemize}
+    \item \textbf{Régimen medio metálico (half metallic):} La adsorción de Cr, Mn y Co da lugar a un sistema en el que un canal de espín conserva un carácter semiconductor (con una brecha de energía), mientras que el canal opuesto cruza el nivel de Fermi, comportándose como metálico. Este régimen conduce a una polarización de espín del 100\% en la conducción, con momentos magnéticos enteros para estos tres sistemas ($4.0\,\mu_B$ para Cr, $3.0\,\mu_B$ para Mn y $1.0\,\mu_B$ para Co).
+    
+    \item \textbf{Régimen metálico magnético:} La adsorción de Ni no abre una brecha en ninguno de los dos canales de espín, de modo que tanto los estados de espín arriba como los de espín abajo cruzan el nivel de Fermi. Congruente con la ausencia de un canal con banda prohibida, el momento magnético total resultante ($1.726\,\mu_B$) no corresponde a un número entero.
+\end{itemize}
+
+En resumen, la especie de metal de transición adsorbida determina no solo la magnitud, sino la naturaleza misma del acoplamiento electrónico y magnético de la monocapa: mientras Cr, Mn y Co inducen un régimen medio metálico magnético de alta polarización de espín, el Ni transita hacia un comportamiento metálico convencional en ambos canales.
