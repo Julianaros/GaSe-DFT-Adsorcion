@@ -1,0 +1,1526 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% ============================================================
+%  Sustentación de Trabajo de Grado
+%  "Evaluación Mediante DFT de la Adsorción de los Átomos de
+%   Cromo, Manganeso, Cobalto y Níquel Sobre la Monocapa GaSe"
+%  Universidad Distrital Francisco José de Caldas
+%
+%  Tema metropolis con fuente mathpazo. Página de 18 x 10.125 cm
+%  (proporción 16:9) para dar espacio a tablas y figuras.
+% ============================================================
+\setlength{\paperwidth}{18cm}
+\setlength{\paperheight}{10.125cm}
+
+\usetheme{metropolis}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{siunitx}
+\usepackage{array}
+\usetikzlibrary{calc}
+\usetikzlibrary{overlay-beamer-styles}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{cjhebrew}
+
+\usepackage{transparent}
+
+\newcommand<>{\fadeimg}[2][]{%
+  \alt#3{\includegraphics[#1]{#2}}{\transparent{0.15}\includegraphics[#1]{#2}}%
+}
+
+% Color de resaltado del código (amarillo suave)
+\definecolor{hlcolor}{RGB}{255,255,153}
+% Resalta texto dentro de los bloques de código
+\newcommand{\hlcode}[1]{\setlength{\fboxsep}{1pt}\colorbox{hlcolor}{#1}}
+
+% Estilo de los bloques de código
+\lstset{
+    basicstyle=\ttfamily\fontsize{6}{6.5}\selectfont, % letra pequeña para el archivo de entrada
+    breaklines=true,
+    backgroundcolor=\color{gray!10}, % fondo gris claro
+    frame=single,
+    rulecolor=\color{gray!30},
+    escapeinside={(*@}{@*)}, % permite usar \hlcode dentro del código
+    showstringspaces=false
+}
+
+
+
+% ---------- Paleta de colores ----------
+\definecolor{NavyPrimary}{HTML}{1C2B4A}
+\definecolor{NavyDark}{HTML}{10192E}
+\definecolor{SlateAccent}{HTML}{3E6E92}
+\definecolor{TealAccent}{HTML}{2E8B8B}
+\definecolor{Charcoal}{HTML}{2B2B2B}
+\definecolor{LightBg}{HTML}{F5F6F8}
+\definecolor{MutedGray}{HTML}{6B7280}
+\definecolor{SuccessGreen}{HTML}{2F7D5E}
+
+\setbeamercolor{palette primary}{bg=NavyPrimary,fg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{bg=NavyPrimary,fg=white}
+\setbeamercolor{progress bar}{fg=TealAccent,bg=MutedGray!30}
+\setbeamercolor{title separator}{fg=TealAccent}
+\setbeamercolor{progress bar in head/foot}{fg=TealAccent,bg=MutedGray!30}
+\setbeamercolor{alerted text}{fg=TealAccent}
+\setbeamercolor{normal text}{fg=Charcoal}
+
+% Bloques de ejemplo en verde para los resultados
+\setbeamercolor{block title example}{bg=SuccessGreen,fg=white}
+\setbeamercolor{block body example}{bg=SuccessGreen!8,fg=Charcoal}
+
+\setbeamertemplate{frame numbering}[fraction]
+\setbeamertemplate{section in toc}[sections numbered]
+\metroset{block=fill,sectionpage=none,numbering=fraction,progressbar=frametitle}
+
+\newcommand{\regimensemimetalico}{Régimen semimetálico}
+\newcommand{\regimenmetalico}{Régimen metálico magnético}
+
+% ============================================================
+%  Racimo de hexágonos que evoca la red hexagonal de la monocapa
+%  GaSe. Se usa en la portada, los separadores y el cierre.
+% ============================================================
+\newcommand{\hexcluster}[1][NavyPrimary]{%
+  \node[draw=#1, line width=1pt, regular polygon, regular polygon sides=6,
+        minimum size=2.6cm, fill=#1, fill opacity=0.10, draw opacity=0.35] at (0,0) {};
+  \node[draw=SlateAccent, line width=1pt, regular polygon, regular polygon sides=6,
+        minimum size=1.9cm, fill=SlateAccent, fill opacity=0.16, draw opacity=0.45] at (1.55,0.85) {};
+  \node[draw=TealAccent, line width=1.2pt, regular polygon, regular polygon sides=6,
+        minimum size=1.5cm, fill=TealAccent, fill opacity=0.22, draw opacity=0.6] at (-1.35,1.05) {};
+  \node[draw=#1, line width=1pt, regular polygon, regular polygon sides=6,
+        minimum size=1.1cm, fill=none, draw opacity=0.35] at (0.45,-1.55) {};
+}
+
+% Separador de sección: barra superior, número de sección de fondo,
+% racimo de hexágonos y título
+\newcounter{secnum}
+\newcommand{\sectiondivider}[1]{%
+\stepcounter{secnum}%
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[white] (current page.south west) rectangle (current page.north east);
+  \fill[NavyPrimary] (current page.north west) rectangle ([yshift=-0.28cm]current page.north east);
+  \fill[TealAccent] (current page.north west) rectangle ([yshift=-0.34cm]current page.north east);
+  \fill[NavyPrimary] (current page.north west) rectangle ([yshift=-0.28cm]current page.north east);
+  \node[anchor=center, text=NavyPrimary, opacity=0.07, font=\fontsize{170}{170}\selectfont\bfseries]
+    at ([xshift=3.4cm]current page.center) {\thesecnum};
+  \begin{scope}[shift={($(current page.west)+(2.0cm,-1.35cm)$)}]
+    \hexcluster[NavyPrimary]
+  \end{scope}
+  \node[anchor=west, text=TealAccent, font=\bfseries\small]
+    at ([xshift=2.02cm,yshift=1.15cm]current page.west) {SECCIÓN \thesecnum\ / 07};
+  \node[anchor=west, text=NavyPrimary, font=\Huge\bfseries, align=left]
+    at ([xshift=2.0cm]current page.west) {#1};
+\end{tikzpicture}
+\end{frame}
+}}
+
+\title{Evaluación Mediante DFT de la \\ Adsorción de los Átomos de Cromo, \\ Manganeso, Cobalto y Níquel Sobre la Monocapa GaSe}
+\subtitle{Trabajo de Grado en Modalidad de Investigación — Programa Académico de Física}
+\author{\textit{Camilo Andrés Huertas Archila} \and \textit{Julián Armando Aros González}}
+\institute{Universidad Distrital Francisco José de Caldas \\ Facultad de Ciencias Matemáticas y Naturales \\[4pt] \textbf{Director:} \textit{Ph.D. Miguel Espitia Rico}}
+\date{\today}
+
+\begin{document}
+
+% ---------------- Portada ----------------
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[NavyPrimary] (current page.north west) rectangle ([yshift=-0.28cm]current page.north east);
+  \fill[TealAccent] (current page.north west) rectangle ([yshift=-0.34cm]current page.north east);
+  \fill[NavyPrimary] (current page.north west) rectangle ([yshift=-0.28cm]current page.north east);
+  \begin{scope}[shift={($(current page.east)+(-2.7cm,0.15cm)$)}]
+    \hexcluster[NavyPrimary]
+  \end{scope}
+  \node[anchor=south, inner sep=0pt] at ([xshift=-2.7cm,yshift=0.75cm]current page.south east) {%
+    \includegraphics[height=1.2cm]{logos/logo_fisica.pdf}\hspace{6pt}%
+    \includegraphics[height=1.2cm]{logos/logo_siphys.jpg}\hspace{6pt}%
+    \includegraphics[height=1.2cm]{logos/logo_gefem.jpg}%
+  };
+  \node[anchor=north west, inner sep=0pt] at ([xshift=1.0cm,yshift=-0.9cm]current page.north west) {%
+    \begin{minipage}{0.62\linewidth}
+    {\color{NavyPrimary}\Large\textbf{\inserttitle}}\\[8pt]
+    {\color{TealAccent}\rule{4cm}{1.4pt}}\\[10pt]
+    {\normalsize\insertsubtitle}\\[16pt]
+    {\small\insertauthor}\\[10pt]
+    {\footnotesize\insertinstitute}\\[10pt]
+    {\footnotesize\insertdate}
+    \end{minipage}%
+  };
+\end{tikzpicture}
+\end{frame}
+}
+
+% ---------------- Contenido ----------------
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+% ============================================================
+\section{Motivación}
+\sectiondivider{Motivación}
+% ============================================================
+
+
+
+\begin{frame}{1. Motivación: Contaminación de fuentes hídricas por metales de transición}
+\setbeamercovered{transparent=4}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\centering
+\includegraphics[scale=.46]{Fig_Motivacion_obje/metales.png}
+\column{0.48\textwidth}
+\centering
+\begin{itemize}
+    \item<2-> OMS: más del 30 \% de los ríos en países en desarrollo supera los límites permitidos para consumo humano.
+    \item<3-> IDEAM: niveles elevados de estos metales en ríos cercanos a zonas mineras de Antioquia y Cauca: Hg, Ag, Cd, Cr, Mn, Co, Ni.
+    \item<4-> Bogotá (Villarraga, 2019; Reyes Molina, 2019): altas concentraciones de Cr, Mn, Co y Ni.
+\end{itemize}
+\end{columns}
+\vspace{6pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\uncover<5->{%
+\begin{alertblock}{El reto}
+\footnotesize Los métodos convencionales de remoción son costosos y generan residuos secundarios.
+\end{alertblock}}
+\column{0.48\textwidth}
+\uncover<6->{%
+\begin{exampleblock}{Una alternativa}
+\footnotesize Materiales bidimensionales como sustratos adsorbentes: altamente selectivos y de bajo costo energético.
+\end{exampleblock}}
+\end{columns}
+\end{frame}
+
+\begin{frame}{1. Motivación: El auge de los materiales bidimensionales}
+\begin{columns}[T,onlytextwidth]
+\column{0.46\textwidth}
+\centering
+\includegraphics[height=5.5cm,keepaspectratio]{Fig_Motivacion_obje/premio_nobel.png}\\[3pt]
+{\scriptsize\itshape Premio Nobel de Física 2010 — A. Geim y K. Novoselov, por sus experimentos pioneros con el grafeno.}
+
+\column{0.46\textwidth}
+\centering
+\includegraphics[height=1.15cm,keepaspectratio]{Fig_Motivacion_obje/grafeno.png}\\[2pt]
+{\scriptsize\itshape Estructura hexagonal del grafeno, el primer material 2D aislado experimentalmente (2004).}\\[4pt]
+\footnotesize\raggedright
+\uncover<2->{\textbf{Otros materiales 2D relevantes:}}\vspace{-5pt}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \item<2-> Fosforeno.
+    \item<2-> Siliceno.
+    \item<2-> Germaneno.
+    \item<2-> Estaneno.
+    \item<3-> Monocapas binarias, como los nitruros del grupo III (BN, AlN, GaN).
+    \item<4-> Dicalcogenuros de metales de transición (MTDs), como MnO$_2$, MoS$_2$ y CrO$_2$.
+    \item<5-> Monocalcogenuros del grupo III, como la monocapa de GaSe.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+
+\begin{frame}{1. Motivación: ¿Por qué GaSe?}
+\begin{alertblock}{La pregunta abierta}
+\small
+\textbf{No se conoce con precisión el comportamiento de la monocapa de GaSe frente a la adsorción de Cr, Mn, Co y Ni}.
+¿Puede la monocapa de GaSe funcionar como sustrato para la remoción de estos metales de fuentes hídricas? ¿Cómo se modifican sus propiedades estructurales, electrónicas y magnéticas?
+
+\end{alertblock}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\centering
+\includegraphics[scale=.3]{Fig_Motivacion_obje/tabla_periodica.png}\\[1pt]
+{\scriptsize\itshape Monocalcogenuros del grupo III-VI (MX).}
+\column{0.38\textwidth}
+\centering
+\uncover<2->{%
+\includegraphics[scale=.45]{Fig_Motivacion_obje/GaSe.png}\\[1pt]
+{\scriptsize\itshape volumen ~~~~~~~~~~~~~~~ monocapa.\\ Selenuro de Galio (GaSe)}%
+}
+\end{columns}
+
+\end{frame}
+
+\section{Objetivos}
+\sectiondivider{Objetivos}
+
+\begin{frame}{2. Objetivos}
+\begin{block}{Objetivo general}
+Determinar mediante cálculos computacionales basados en la Teoría del Funcional de la Densidad (DFT) las propiedades estructurales, electrónicas y magnéticas de la monocapa prístina GaSe y de la monocapa GaSe con un adsorbato (GaSe+ad) de cromo, manganeso, cobalto y níquel, con el fin de establecer las nuevas propiedades de los sistemas GaSe+ad.
+\end{block}
+\vfill
+\textbf{Objetivos específicos (síntesis):}
+\begin{enumerate}
+    \item Optimización de parámetros de control y estructurales de la monocapa GaSe.
+    \item Calcular las energías de $E_{form}$, $E_{coh}$, $E_{exf}$.
+    \item Calcular las propiedades electrónicas/magnéticas de la monocapa prístina.
+    \item Calcular la energía de $E_{ads}$ y propiedades electrónicas/magnéticas de GaSe+Ad (Cr, Mn, Co, Ni).
+\end{enumerate}
+\end{frame}
+
+
+
+% ============================================================
+\section{Marco Teórico}
+\sectiondivider{Marco\\Teórico}
+% ============================================================
+
+
+\begin{frame}{3. Marco teórico: El problema de muchos cuerpos}
+El Hamiltoniano completo de un sólido:
+\[
+\hat{H} = \sum_{i} \frac{1}{2} \nabla_i^2
+- \sum_{I} \frac{1}{2M_I} \nabla_I^2  + \frac{1}{2} \sum_{i \neq j}  \frac{1}{|\mathbf{r}_i - \mathbf{r}_j|}
++ \frac{1}{2} \sum_{I \neq J} \frac{Z_I Z_J}{ |\mathbf{R}_I - \mathbf{R}_J|} - \sum_{i,I} \frac{Z_I}{ |\mathbf{r}_i - \mathbf{R}_I|}
+\]
+
+\begin{columns}[T,onlytextwidth]
+% Columna izquierda: potenciales entre núcleos
+\column{0.40\textwidth}
+\centering
+\includegraphics[width=0.50\textwidth]{assets/resortes-hamiltoniano-electronico.png}\\
+{\scriptsize Representación de los potenciales entre nucleos}
+
+% Paso 2: aproximación de Born-Oppenheimer
+\column{0.60\textwidth}
+\onslide<2->{
+\begin{block}{Aproximación Born-Oppenheimer}
+$M_I \gg m_e \Rightarrow$ los núcleos se consideran fijos; el problema se reduce al Hamiltoniano \emph{electrónico}
+\[
+\hat{H}_e = -\sum_i \tfrac{1}{2}\nabla_i^2 + \tfrac{1}{2}\sum_{i\neq j}\frac{1}{|\mathbf r_i - \mathbf r_j|} - \sum_{I,i}\frac{Z_I}{|\mathbf R_I - \mathbf r_i|}
+\]
+\end{block}
+}
+\end{columns}
+
+\vspace{2mm}
+
+% Paso 3: costo de resolver la ecuación
+\onslide<3->{
+\begin{itemize}
+    \item Es una 3N-PDE, resolverla analíticamente es inviable salvo para sistemas ligeros.
+    \item Almacenar los $\sim 5000^{84}$ números complejos de $\Psi$ para 28 electrones (2 átomos de Si por celda unitaria) en discos duros de 1TB necesitaría una pila de discos que superaría el tamaño del sistema solar.
+\end{itemize}
+}
+
+\end{frame}
+
+
+
+
+\begin{frame}{3. Marco teórico: Métodos pre-DFT}
+\vspace{-0.2cm}
+\begin{columns}[T,onlytextwidth]
+
+% Columna 1: métodos de función de onda
+\column{0.48\textwidth}
+\begin{block}<1->{Métodos de Función de Onda ($\Psi$)}
+\footnotesize
+Buscan resolver la ecuación de Schrödinger para $\Psi(\mathbf{r}_1, \dots, \mathbf{r}_N)$ en un espacio de 3N dimensiones.
+\vspace{4pt}
+\begin{itemize}
+    \setlength{\itemsep}{4pt}
+    \item \textbf{Ejemplo principal:} Método de Hartree-Fock (determinante de Slater para fermiones).
+    \item \textbf{Logros:} Altamente precisos para sistemas muy pequeños y átomos aislados (ej. la molécula de H$_2$).
+    \item \textbf{Limitaciones:} Chocan con un \alert{muro exponencial} de costo computacional, solo hasta un $N \approx 10$ era posible.
+\end{itemize}
+\end{block}
+
+% Columna 2: métodos de densidad electrónica (paso 2)
+\column{0.48\textwidth}
+\begin{block}<2->{Métodos de Densidad electrónica}
+\footnotesize
+Reducen el problema a la densidad electrónica $n(\mathbf{r})$ en 3 dimensiones o a partículas independientes.
+\vspace{4pt}
+\begin{itemize}
+    \setlength{\itemsep}{4pt}
+    \item \textbf{Thomas-Fermi (1927):} Primer modelo explícito basado en $n(\mathbf{r})$. Útil para energías atómicas totales, pero \alert{incapaz de predecir enlaces químicos} debido a una pobre aproximación de la energía cinética.
+    \item \textbf{Hartree (1928):} Aproximación de campo medio (electrones en un potencial efectivo). Mejora el cálculo de la energía cinética, pero ignora la correlación y el principio de Pauli (intercambio).
+\end{itemize}
+\end{block}
+
+\end{columns}
+
+\vfill
+% Paso 3: necesidad de la DFT
+\begin{exampleblock}<3->{La necesidad de un nuevo paradigma}
+\footnotesize
+
+Se requería un formalismo que combinara la \textbf{simplicidad computacional y conceptual} de los métodos basados en la densidad electrónica (3 dimensiones en lugar de 3N), con el \textbf{rigor cuántico} necesario para tratar correctamente la energía cinética y los efectos de intercambio-correlación.
+\end{exampleblock}
+\end{frame}
+
+
+\begin{frame}{3. Marco teórico: Teoremas de Hohenberg--Kohn (1964)}
+\vfill
+\begin{block}{Teorema 1 (Existencia y unicidad)}
+Existe una relación biunívoco (uno a uno) entre el potencial externo y la densidad electrónica del estado fundamental. ¡La densidad $\rho(\mathbf{r})$ contiene toda la información del sistema!
+\end{block}
+
+\begin{columns}[T,onlytextwidth]
+\column{0.60\textwidth}
+\centering
+\begin{block}{Colorario}
+En el estado base, el valor esperado de cualquier observable $\hat{O}$ es un funcional único de la densidad electrónica exacta del estado base.
+\end{block}
+
+\vspace{1cm}
+
+$E_0 = E[\rho_0] = \underbrace{T[\rho_0] + V_{ee}[\rho_0]}_{\text{Universal}} + \underbrace{\int \rho_0(\mathbf{r}) V_{ext}(\mathbf{r}) d\mathbf{r}}_{\text{Específico del sistema}}$
+
+\column{0.40\textwidth}
+\centering
+\begin{tikzpicture}[
+    node distance=1.3cm,
+    % Estilo de los nodos
+    block/.style={
+        rectangle, draw=black!30, thick, rounded corners=2pt,
+        fill=black!5, text width=3.8cm,
+        align=center, minimum height=0.7cm
+    },
+    % Estilo resaltado para los dos nodos principales del teorema
+    highlight/.style={
+        block, draw=blue!70!black, fill=blue!5
+    },
+    % Estilos de flechas
+    arrow/.style={draw=black!50, -latex, thick},
+    biarrow/.style={draw=blue!70!black, latex-latex, very thick}
+]
+    % Nodos
+    \node [highlight] (rho) {\textbf{Densidad} $\rho_0(\mathbf{r})$};
+    \node [highlight, below of=rho] (vext) {\textbf{Potencial} $V_{ext}(\mathbf{r})$};
+    \node [block, below of=vext] (hamil) {Hamiltoniano $\hat{H}$};
+    \node [block, below of=hamil] (props) {Estado base $\Psi_0$ \\ y observables $\hat{O}$};
+
+    % Flechas
+    \draw [biarrow] (rho) -- node[right, text=blue!70!black, font=\footnotesize\bfseries, xshift=2pt] {Biunívoco} (vext);
+    \draw [arrow] (vext) -- (hamil);
+    \draw [arrow] (hamil) -- (props);
+\end{tikzpicture}
+
+
+\end{columns}
+\end{frame}
+
+\begin{frame}{3. Marco teórico: Teoremas de Hohenberg--Kohn (1964)}
+\vfill
+
+\begin{block}{Teorema 2 (Minimización)}
+Cualquier densidad de prueba $\tilde{\rho}(\mathbf{r})$ válida siempre arrojará una energía mayor o igual a la energía verdadera del estado fundamental.
+\end{block}
+\begin{columns}[T,onlytextwidth]
+\column{0.60\textwidth}
+\centering
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    % Ejes
+    axis lines=left,
+    xtick=\empty, % sin valores: gráfico conceptual
+    ytick=\empty,
+    ztick=\empty,
+    xlabel={densidad $\rho_1$},
+    ylabel={densidad $\rho_2$},
+    zlabel={Energía $E[\tilde{\rho}]$},
+    label style={font=\small\bfseries},
+    % Apariencia
+    colormap/viridis, 
+    view={35}{45}, 
+    width=5cm,
+    height=5cm
+]
+% 1. La superficie de energía (Paraboloide)
+\addplot3[
+    surf,
+    domain=-2:2,
+    domain y=-2:2,
+    samples=30,
+    opacity=0.6,
+    faceted color=black!40
+] {x^2 + y^2};
+
+% 2. El punto de la densidad de prueba (Punto rojo en la ladera)
+\addplot3[
+    only marks,
+    mark=*,
+    mark size=3pt,
+    color=red
+] coordinates {(1.3, 1.3, 3.38)};
+\node[anchor=south west, text=red, font=\bfseries] at (axis cs:1.3, 1.3, 3.38) {$\tilde{\rho}$};
+
+% 3. El punto del estado fundamental (Punto azul en el mínimo)
+\addplot3[
+    only marks,
+    mark=*,
+    mark size=3pt,
+    color=blue
+] coordinates {(0, 0, 0)};
+\node[anchor=north, text=blue, font=\bfseries] at (axis cs:0, 0, -0.3) {$\rho_0$};
+
+% 4. La flecha de minimización variacional
+\draw[->, ultra thick, red, dashed] (axis cs:1.2, 1.2, 3.1) -- (axis cs:0.1, 0.1, 0.2);
+
+\end{axis}
+\end{tikzpicture}\\
+{\scriptsize Superficie de energia para diferentes densidades electrónicas}
+\end{center}
+
+\column{0.40\textwidth}
+\centering
+\vspace{1.5cm}
+
+{\Large
+\begin{equation*}
+    E[\tilde{\rho}] \ge E[\rho_0] = E_0
+\end{equation*}
+}
+\end{columns}
+\end{frame}
+
+\begin{frame}{3. Marco teórico: Ecuaciones de Kohn--Sham (1965)}
+Sistema interactuante $\rightarrow$ sistema equivalente \textbf{no interactuante} con la misma densidad del estado base:
+
+\vspace{1mm}
+\begin{center}
+\begin{tikzpicture}[scale=0.70]
+    % ===================== Sistema interactuante =====================
+    \coordinate (C1) at (0,0);
+    \node[align=center,font=\scriptsize\itshape] at (0,1.9) {Sistema interactuante};
+    \draw[thick] (C1) ellipse (1.5cm and 1.3cm);
+    \foreach \x/\y in {-0.9/0.7, -0.3/1.05, 0.3/0.95, 0.95/0.35, 0.15/-0.75, -0.75/-0.9, 1.05/-0.4, -1.1/-0.05} {
+        \fill (\x,\y) circle (1.1pt);
+    }
+    \draw[->, red, thin] (-0.9,0.7) -- (-0.4,1.05);
+    \draw[->, red, thin] (0.3,0.95) -- (0.7,0.35);
+    \draw[->, red, thin] (0.15,-0.75) -- (-0.6,-0.9);
+    % Núcleos, fuera de la nube electrónica
+    \coordinate (N1L) at (-1.34,-1.10);
+    \coordinate (N2L) at (-1.10,-1.30);
+    \filldraw[fill=orange!70,draw=black] (N1L) circle (4pt);
+    \filldraw[fill=orange!70,draw=black] (N2L) circle (4pt);
+
+    % --- sistema de referencia (izquierda) ---
+    \coordinate (OL) at (-2.3,-2.3);
+    \draw[->, gray!70!black, thin] (OL) -- ++(0,0.85) node[above,font=\tiny,black] {$y$};
+    \draw[->, gray!70!black, thin] (OL) -- ++(0.85,0) node[right,font=\tiny,black] {$x$};
+    \draw[->, gray!70!black, thin] (OL) -- ++(-0.5,-0.35) node[below,font=\tiny,black] {$z$};
+    \draw[->, thick] (OL) -- (N1L);
+    \node[font=\tiny] at ($(OL)!0.70!(N1L)+(-0.20,0.16)$) {$R_1$};
+    \draw[->, thick] (OL) -- (N2L);
+    \node[font=\tiny] at ($(OL)!0.70!(N2L)+(0.16,-0.20)$) {$R_2$};
+
+    % --- flecha central ---
+    \draw[->, thick] (1.75,0) -- (2.85,0) node[midway, above, font=\tiny] {$V_{\text{ext}}\rightarrow V_{\text{eff}}$};
+
+    % ===================== Sistema no interactuante =====================
+    \coordinate (C2) at (5.0,0);
+    \node[align=center,font=\scriptsize\itshape] at (5.0,1.9) {Sistema no interactuante};
+    \draw[thick] (C2) ellipse (1.5cm and 1.3cm);
+    \foreach \x/\y in {-0.9/0.7, -0.3/1.05, 0.95/0.35, 0.15/-0.75, -0.75/-0.9, 1.05/-0.4, -1.1/-0.05} {
+        \fill (5.0+\x,\y) circle (1.1pt);
+    }
+    % Electrón i, separado de la nube de los otros N-1 electrones
+    \coordinate (EI) at (3.45,1.22);
+    \fill[blue] (EI) circle (1.4pt);
+    \node[font=\tiny,blue] at (3.63,1.34) {$i$};
+    % Núcleos, fuera de la nube electrónica
+    \coordinate (N1R) at (3.66,-1.10);
+    \coordinate (N2R) at (3.90,-1.30);
+    \filldraw[fill=orange!70,draw=black] (N1R) circle (4pt);
+    \filldraw[fill=orange!70,draw=black] (N2R) circle (4pt);
+
+    % --- sistema de referencia (derecha) ---
+    \coordinate (OR) at (2.7,-2.3);
+    \draw[->, gray!70!black, thin] (OR) -- ++(0,0.85) node[above,font=\tiny,black] {$y$};
+    \draw[->, gray!70!black, thin] (OR) -- ++(0.85,0) node[right,font=\tiny,black] {$x$};
+    \draw[->, gray!70!black, thin] (OR) -- ++(0.5,-0.5) node[below,font=\tiny,black] {$z$};
+    \draw[->, thick] (OR) -- (N1R);
+    \node[font=\tiny] at ($(OR)!0.70!(N1R)+(-0.20,0.16)$) {$R_1$};
+    \draw[->, thick] (OR) -- (N2R);
+    \node[font=\tiny] at ($(OR)!0.70!(N2R)+(0.16,-0.20)$) {$R_2$};
+    \draw[->, blue, thin] (OR) -- (EI);
+    \node[font=\tiny,blue] at ($(OR)!0.5!(EI)+(-0.15,0.04)$) {$\vec r$};
+
+    \node[font=\scriptsize] at (2.5,-3.45) {$\rho_{\text{SI}}(\mathbf r) = \rho_{\text{NI}}(\mathbf r)$};
+\end{tikzpicture}
+\end{center}
+
+\[
+\left[-\frac{\hbar^{2}}{2}\nabla^2 + V_{\text{eff}}(\mathbf r)\right]\psi_i(\mathbf r) = \varepsilon_i\,\psi_i(\mathbf r), \qquad
+V_{\text{eff}} = V_{\text{ext}} + V_{\text{Hartree}} + V_{xc}
+\]
+\end{frame}
+
+\begin{frame}{3. Marco teórico: Aproximaciones para $E_{xc}$}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\textbf{LDA} (Perdew--Zunger)
+\[
+E_{xc}^{\text{LDA}}[\rho] = \int \epsilon_{xc}[\rho(\mathbf r)]\,\rho(\mathbf r)\,d\mathbf r
+\]
+Gas de electrones homogéneo local.
+% ===== Diagrama LDA  =====
+\begin{center}
+\begin{tikzpicture}[scale=1.55]
+    \coordinate (O) at (0,0);
+    \draw[->, gray!70!black, thin] (O) -- ++(0,0.9) node[above,font=\tiny,black] {$y$};
+    \draw[->, gray!70!black, thin] (O) -- ++(0.9,0) node[right,font=\tiny,black] {$x$};
+    \draw[->, gray!70!black, thin] (O) -- ++(-0.55,-0.4) node[below,font=\tiny,black] {$z$};
+    \shade[inner color=blue!10,outer color=blue!35] (1.6,1.0) ellipse (1.0cm and 0.8cm);
+    \node[font=\tiny\itshape] at (1.6,2.0) {densidad $\rho(\mathbf r)$};
+    \coordinate (P) at (1.15,0.65);
+    \draw[->, thick] (O) -- (P);
+    \node[font=\tiny] at ($(O)!0.55!(P)+(-0.11,0.15)$) {$\vec r$};
+    \fill[black] (P) circle (1.4pt);
+    \node[font=\tiny] at (1.2,0.45) {$\rho(\vec r)$};
+\end{tikzpicture}
+\end{center}
+\column{0.48\textwidth}
+\textbf{GGA} (usado en este trabajo)
+\[
+E_{xc}^{\text{GGA}}[\rho] = \int \rho(\mathbf r)\, F_{xc}(\rho,\nabla\rho)\,d\mathbf r
+\]
+Incorpora el gradiente local de la densidad.
+% ===== Diagrama GGA  =====
+\begin{center}
+\begin{tikzpicture}[scale=1.55]
+    \coordinate (O) at (0,0);
+    \draw[->, gray!70!black, thin] (O) -- ++(0,0.9) node[above,font=\tiny,black] {$y$};
+    \draw[->, gray!70!black, thin] (O) -- ++(0.9,0) node[right,font=\tiny,black] {$x$};
+    \draw[->, gray!70!black, thin] (O) -- ++(-0.55,-0.4) node[below,font=\tiny,black] {$z$};
+    \shade[inner color=blue!10,outer color=blue!35] (1.6,1.0) ellipse (1.0cm and 0.8cm);
+    \node[font=\tiny\itshape] at (1.6,2.0) {densidad $\rho(\mathbf r)$};
+    \coordinate (P) at (1.15,0.65);
+    \draw[->, thick] (O) -- (P);
+    \node[font=\tiny] at ($(O)!0.55!(P)+(-0.11,0.15)$) {$\vec r$};
+    \draw[dashed, red!70!black, thin] (P) circle (0.30);
+    \draw[->, red, thin] (P) -- ++(0.24,0.08);
+    \node[font=\tiny] at (1.55,0.35) {$\rho(\vec r),\nabla\rho$};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+
+\end{frame}
+
+
+% ============================================================
+\section{Metodología}
+\sectiondivider{Metodología}
+% ============================================================
+
+\begin{frame}{4. Metodología: Flujo de trabajo y optimización en Quantum ESPRESSO}
+\centering
+\vspace{0.3cm}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.6cm,
+    box/.style={draw, rounded corners, align=center, text width=4.6cm, inner sep=6pt},
+    arrow/.style={-{Latex[length=3mm]}, thick}
+]
+% ---- Cajas ----
+\node[box, fill=NavyPrimary!10, draw=NavyPrimary, visible on=<2->] (vol) {
+    \textbf{1. Volumen}\\
+    \vspace{4pt}
+    \scriptsize GaSe en su fase $\beta-(2H)$\\
+    \scriptsize Propiedades base (DOS y Bandas).
+};
+\node[box, fill=SlateAccent!15, draw=SlateAccent, right=0.6cm of vol, visible on=<3->] (mono) {
+    \textbf{2. Monocapa Prístina}\\
+    \vspace{4pt}
+    \scriptsize Corte del plano basal (001).\\
+    \scriptsize Optimización de $E_{cut}$, $E_{rho}$, k-points y vacío $c$.\\
+};
+\node[box, fill=TealAccent!15, draw=TealAccent, right=0.6cm of mono, visible on=<4->] (ads) {
+    \textbf{3. Sistemas de Adsorción}\\
+    \vspace{4pt}
+    \scriptsize GaSe + (Cr, Mn, Co, Ni).\\
+    \scriptsize \texttt{vc-relax} sin restricciones de simetría.\\
+    \scriptsize Análisis $E_{ads}$, Mag$_T$ y Prop. Elec.
+};
+% ---- Imágenes ----
+\node[minimum height=2.3cm, inner sep=0pt, above=0.3cm of vol, visible on=<2->] (img-vol) {\includegraphics[scale=.5]{assets/bulk_lateral.png}};
+\node[minimum height=2.3cm, inner sep=0pt, above=0.3cm of mono, visible on=<3->] (img-mono) {\includegraphics[scale=.55]{assets/monolayer_lateral.png}};
+\node[minimum height=2.3cm, inner sep=0pt, above=0.3cm of ads, visible on=<4->] (img-ads) {\includegraphics[scale=.3]{assets/d_adlayer.jpg}};
+% ---- Flechas ----
+\draw[arrow, NavyPrimary, visible on=<3->] (vol) -- (mono);
+\draw[arrow, SlateAccent, visible on=<4->] (mono) -- (ads);
+% ---- Pies ----
+\node[text width=4.6cm, align=center, below=0.2cm of vol, visible on=<2->] {\scriptsize \color{MutedGray} volumen $P6_3/mmc$ (N°194)};
+\node[text width=4.6cm, align=center, below=0.2cm of mono, visible on=<3->] {\scriptsize \color{MutedGray} monocapa $P\bar 6 m2$ (N°187)};
+\node[text width=4.6cm, align=center, below=0.2cm of ads, visible on=<4->] {\scriptsize \color{MutedGray} };
+\end{tikzpicture}%
+}
+\end{frame}
+
+
+
+% --- Archivo de entrada de Quantum ESPRESSO (parte 1) ---
+\begin{frame}[fragile]{4. Metodología: Parámetros computacionales}
+\vspace{-0.2cm}
+\begin{columns}[T,onlytextwidth]
+
+% --- Columna izquierda ---
+\column{0.48\textwidth}
+\begin{lstlisting}
+&CONTROL
+  (*@\hlcode{calculation = 'vc-relax'}@*) ,
+  restart_mode = 'from_scratch' ,
+  pseudo_dir = '/home/mpiuser/pseudo' ,
+  outdir = './tmp' ,
+  prefix = 'GaSe2x2' ,
+  etot_conv_thr = 1.0D-4 ,
+  forc_conv_thr = 1.0D-3 ,
+  nstep = 200,
+  tstress = .true. ,
+  tprnfor = .true. ,
+/
+&SYSTEM
+  ibrav                     = 4
+  a                         = 7.582
+  (*@\hlcode{c                         = 16}@*)
+  (*@\hlcode{ecutrho                   = 600}@*)
+  (*@\hlcode{ecutwfc                   = 70}@*)
+  nat                       = 16
+  !nspin                    = 2
+  ntyp                      = 2
+  occupations               = "smearing"
+  smearing                  = "methfessel-paxton"
+  !starting_magnetization(1) = 0.200 ,
+  !starting_magnetization(2) = 1.000 ,
+
+\end{lstlisting}
+
+% --- Columna derecha ---
+\column{0.48\textwidth}
+\begin{lstlisting}
+  degauss = 0.02 ,
+  !vdw\_corr ='grimme-d2' ,
+&ELECTRONS
+  electron_maxstep  = 200 ,
+  conv_thr  = 1.0D-4 ,
+  mixing_mode  = 'plain' ,
+  mixing_beta  = 0.30 ,
+  mixing_ndim  = 8 ,
+  diagonalization  = 'david' ,
+/
+&IONS
+  ion_dynamics = 'bfgs' ,
+  pot_extrapolation = 'atomic' ,
+  wfc_extrapolation = 'atomic' ,
+  upscale = 50.0D0 ,
+  bfgs_ndim = 1 ,
+  trust_radius_max = 0.4D0 ,
+  trust_radius_min = 1.0D-8 ,
+  trust_radius_ini = 0.1D0 ,
+/
+&CELL
+  cell_dynamics = 'bfgs' ,
+  press_conv_thr = 0.5,
+  cell_dofree = 'ibrav' ,
+/
+\end{lstlisting}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{4. Metodología: Parámetros computacionales}
+\vspace{-0.2cm}
+\begin{columns}[T,onlytextwidth]
+
+% --- Columna izquierda: final del archivo de entrada ---
+\column{0.54\textwidth}
+\begin{lstlisting}
+ATOMIC_SPECIES
+Ga     69.72300  Ga.pbe-dn-kjpaw_psl.1.0.0.UPF
+Se     78.96000  Se.pbe-dn-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS (crystal)
+Ga      -0.0000195059  -0.0000391036   0.1287414495
+Ga      -0.0000090367  -0.0000180530   0.2909907175
+Se       0.3331521760   0.1668477806   0.0506777523
+Se       0.3335141498   0.1664859826   0.3687019524
+Ga      -0.0000197010   0.5000195462   0.1287414495
+Ga      -0.0000091924   0.5000089284   0.2909907175
+Se       0.3331522564   0.6663054613   0.0506777523
+Se       0.3335140198   0.6670290813   0.3687019524
+Ga       0.5000000516   0.0000001032   0.1282041090
+Ga       0.5000000880   0.0000001760   0.2904220916
+Se       0.8336945532   0.1668477291   0.0506777523
+Se       0.8329708746   0.1664860243   0.3687019524
+Ga       0.5000391552   0.5000194543   0.1287414495
+Ga       0.5000181410   0.5000089487   0.2909907175
+Se       0.8333330145   0.6666670289   0.0508098980
+Se       0.8333329559   0.6666669117   0.3689274955
+
+(*@\hlcode{K\_POINTS (automatic)}@*)
+(*@\hlcode{8 8 1 0 0 0}@*)
+\end{lstlisting}
+
+% --- Columna derecha: convergencia del vacío ---
+\column{0.42\textwidth}
+\vspace{0.8cm} % alinea la figura con el código
+\centering
+\includegraphics[width=\linewidth]{assets/Parametro_c_1meV.png}
+
+\vspace{10pt}
+{\scriptsize\itshape Convergencia de la energía total en función del vacío ($c$) para la monocapa de GaSe.}
+
+\end{columns}
+\end{frame}
+
+
+
+
+\begin{frame}{4. Metodología: Sitios de adsorción de alta simetría}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\centering
+\includegraphics[width=0.75\textwidth]{assets/sitios_adsorcion.jpg}\\
+{\scriptsize Vista superior 2x2: sitios T$_{\text{Ga}}$, T$_{\text{Se}}$ y H}
+\column{0.48\textwidth}
+\centering
+\includegraphics[width=0.65\textwidth]{assets/d_adlayer.jpg}\\
+{\scriptsize Vista lateral 4x4: Distancia $d_{\text{ad-layer}}$: metal--monocapa}
+\end{columns}
+\vfill
+\small
+\vspace{3pt}
+\begin{itemize}
+    \item \textbf{T$_{\text{Se}}$:} Sobre un átomo de Se de la subcapa superior de la lámina.
+    \item \textbf{T$_{\text{Ga}}$:} Sobre un átomo de Ga de la subcapa intermedia inferior.
+    \item \textbf{H (\textit{hollow}):} En el baricentro del hexágono formado por la red.
+\end{itemize}
+\end{frame}
+
+% ============================================================
+\section{Resultados: Monocapa Prístina}
+\sectiondivider{Resultados:\\Monocapa Prístina}
+% ============================================================
+
+\begin{frame}{5. Resultados P-GaSe: Parámetros estructurales de la monocapa}
+\centering
+\includegraphics[width=0.58\textwidth]{assets/monolayer_params.png}\\
+{\scriptsize Vista lateral (izquierda) y superior (derecha) de la monocapa 2x2 con sus parámetros estructurales}
+\vfill
+\small
+\centering
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Referencia} & $a$ (\AA) & $d_{\text{Se-Se}}$ (\AA) & $d_{\text{Ga-Ga}}$ (\AA) & $d_{\text{Ga-Se}}$ (\AA) \\
+\midrule
+\textcolor{red}{\textbf{Este trabajo}} & \textcolor{red}{\textbf{3.789}} & \textcolor{red}{\textbf{4.834}} & \textcolor{red}{\textbf{2.467}} & \textcolor{red}{\textbf{2.488}}  \\
+Yagmurcukardes (2016) & 3.75 & 4.82 & -- & 2.47  \\
+Nitta (2020) & 3.81 & 4.88 & 2.49 & 2.50  \\
+Exp. Kuhn (1975) & 3.755 & -- & 2.457 & 2.463 \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{5. Resultados P-GaSe: Estabilidad energética: formación y cohesión}
+\setbeamercovered{transparent=4}
+\begin{columns}[T,onlytextwidth]
+\column{0.4\textwidth}
+\begin{block}<2->{Energía de formación}
+\[
+E_{\text{form}} = -2.263~\text{eV} \;(-0.1663~\text{Ry})
+\]
+\end{block}
+\begin{block}<3->{Energía de cohesión}
+\[
+E_{\text{coh}} = -4.728~\text{eV} \;(-0.3475~\text{Ry})
+\]
+\end{block}
+\column{0.57\textwidth}
+\onslide<4->
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccl}
+\toprule
+\textbf{Material} & \textbf{$E_{\text{form}}$ (eV)} & \textbf{$E_{\text{coh}}$ (eV)} & \textbf{Método} & \textbf{Ref.} \\
+\midrule
+\textcolor{red}{\textbf{GaSe}} & \textcolor{red}{\textbf{$-2.263$}} & \textcolor{red}{\textbf{$-4.728$}} & \textcolor{red}{\textbf{PBE-D2}} & \textcolor{red}{\textbf{Este trabajo}} \\
+graphene  & -- & $7.730$ & optB88-vdW & Han 2019 \\
+InSe & -- & $3.543$ & GGA-PBE & Hu 2022 \\
+InS  & -- & $3.847$ & GGA-PBE & Hu 2022 \\
+GaS  & -- & $4.158$ & GGA-PBE & Hu 2022 \\
+GeSe & -- & $4.37$ & GGA-PBE & Hu 2015 \\
+VSe$_2$  & $-2.88$ & $15.40$ & GGA-PBE & Daguer 2021 \\
+CrSe$_2$ & $-2.47$ & $16.46$ & GGA-PBE & Daguer 2021 \\
+MoSe$_2$ & $-3.31$ & $16.23$ & GGA-PBE & Daguer 2021 \\
+WSe$_2$  & $-3.98$ & $18.45$ & GGA-PBE & Daguer 2021 \\
+\bottomrule
+\end{tabular}\\[5pt]
+{\scriptsize\itshape Comparación de las energías de formación y cohesión de diferentes monocapas bidimensionales. Las energías se expresan por átomo; las definiciones y estados de referencia corresponden a los empleados en cada trabajo.}
+\end{columns}
+\end{frame}
+ 
+\begin{frame}{5. Resultados P-GaSe: Energía de exfoliación}
+\setbeamercovered{transparent=4}
+\begin{columns}[T,onlytextwidth]
+\column{0.4\textwidth}
+\begin{exampleblock}{Exfoliación}
+\[
+E_{\text{exf}} = 28.295~\text{meV/\AA}^2
+\]
+En el rango típico de materiales 2D con interacción van der Waals $\Rightarrow$ \textbf{GaSe es potencialmente exfoliable}.
+\end{exampleblock}
+\centering
+{\includegraphics[scale=.45]{assets/valor_grafeno.png}}
+\column{0.57\textwidth}
+\onslide<2->
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lccl}
+\toprule
+\textbf{Material} & \textbf{$E_{\text{exf}}$} & \textbf{Método} & \textbf{Ref.} \\
+ & (meV/\AA$^2$) & & \\
+\midrule
+\textcolor{red}{\textbf{GaSe}} & \textcolor{red}{\textbf{$28.295$}} & \textcolor{red}{\textbf{PBE-D2}} & \textcolor{red}{\textbf{Este trabajo}} \\
+graphene & $21$ & PBE & Jung 2018 \\
+VSe$_2$  & $18.92$ & GGA-PBE & Daguer 2021 \\
+CrSe$_2$ & $19.83$ & GGA-PBE & Daguer 2021 \\
+MoSe$_2$ & $22.42$ & GGA-PBE & Daguer 2021 \\
+WSe$_2$  & $33.85$ & GGA-PBE & Daguer 2021 \\
+GeSe (SiTe-type) & $16.74$ & GGA-PBE & Querne 2023 \\
+GeSe (Ph-like) & $28.74$ & GGA-PBE & Querne 2023 \\
+SnSe (SiTe-type) & $16.35$ & GGA-PBE & Querne 2023 \\
+SnSe (Ph-like) & $27.77$ & GGA-PBE & Querne 2023 \\
+SnTe (SiTe-type) & $17.24$ & GGA-PBE & Querne 2023 \\
+SnTe (Ph-like) & $32.23$ & GGA-PBE & Querne 2023 \\
+\bottomrule
+\end{tabular}\\[5pt]
+{\scriptsize\itshape Comparación de la energía de exfoliación de diferentes materiales bidimensionales.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{5. Resultados P-GaSe: Propiedades electrónicas}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\centering
+\fadeimg<2->[width=0.96\linewidth,height=4.7cm,keepaspectratio]{assets/DOS.png}
+\uncover<2->{%
+\begin{table}
+\centering
+\scriptsize
+\begin{tabular}{lc}
+\toprule
+Referencia & $E_g$ (eV) \\
+\midrule
+\textcolor{red}{Este trabajo} & \textcolor{red}{1.96} \\
+Serra (2025)$_\text{Exp.}$ & 3.8--4.0 \\
+\bottomrule
+\end{tabular}
+\end{table}}
+\column{0.48\textwidth}
+\centering
+\fadeimg<3->[width=0.96\linewidth,height=4.7cm,keepaspectratio]{assets/Bandas.jpeg}
+\vspace{6pt}
+
+\end{columns}
+\end{frame}
+
+
+% ============================================================
+\section{Resultados: Adsorción de Metales de Transición}
+\sectiondivider{Resultados:\\Adsorción de Metales}
+% ============================================================
+
+% ---- Tabla de sitios de adsorción (una por metal) ----
+\newcommand{\sitiostabla}[1]{%
+\scriptsize
+\centering
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Sistema} & $a$ (\AA) & $d_{\text{Se-Se}}$ (\AA) & $d_{\text{Ga-Ga}}$ (\AA) & $d_{\text{Ga-Se}}$ (\AA) & $d_{\text{Ad-Layer}}$ (\AA) & $E_{ads}$ (eV) & Mag$_T$ ($\mu_B$) \\
+\midrule
+#1
+\bottomrule
+\end{tabular}
+}
+
+\begin{frame}{6. Resultados GaSe+Ad: Adsorción de Cr: sitios de adsorción}
+\sitiostabla{
+\textbf{P-GaSe} & \textbf{3.790} & \textbf{4.830} & \textbf{2.460} & \textbf{2.480} & -- & -- & \textbf{0.000} \\
+\textcolor{red}{Cr @ T$_{\text{Se}}$} & \textcolor{red}{3.790} & \textcolor{red}{4.810} & \textcolor{red}{2.430} & \textcolor{red}{2.492} & \textcolor{red}{2.510} & \textcolor{red}{$-1.160$} & \textcolor{red}{4.00} \\
+Cr @ T$_{\text{Ga}}$ & 3.986 & 5.310 & 2.330 & 2.530 & 0.000 & $-0.961$ & 3.320 \\
+Cr @ H & 3.722 & 4.880 & 2.440 & 2.390 & 1.640 & $-0.664$ & 4.23 \\
+}
+\vfill
+\begin{columns}[T,onlytextwidth]
+\column{0.4\textwidth}
+\centering
+\vspace{0.9cm}
+\includegraphics[width=0.85\textwidth]{assets/sitios_adsorcion.jpg}\\
+{\scriptsize Vista superior 2x2: Sitios T$_{\text{Ga}}$, T$_{\text{Se}}$, H}
+\column{0.56\textwidth}
+\vspace{0.5cm}
+\small
+\centering
+\includegraphics[scale=.28]{assets/monolayer_params.png}\\
+{\scriptsize Vista lateral 2x2: Parámetros estructurales}
+\vfill
+\end{columns}
+\end{frame}
+
+\begin{frame}{6. Resultados GaSe+Ad: Adsorción de Cr: propiedades electrónicas}
+\centering
+\begin{columns}[T,onlytextwidth]
+\column{0.55\textwidth}
+\centering
+\includegraphics[width=1\textwidth]{assets/dos_cr.png}\\
+{\scriptsize DOS de la monocapa de GaSe con un átomo de Cromo en sitio $\text{T}_{Se}$}
+\column{0.42\textwidth}
+\centering
+\begin{itemize}
+    \item Sitio más estable: \textbf{T$_{\text{Se}}$}, $E_{ads} = -1.160$~eV, Mag $= 4.00$~$\mu_B$
+    \item DOS y bandas: pierde el carácter semiconductor $\rightarrow$ \alert{régimen semimetálico} (espín arriba metálico, espín abajo semiconductor); el momento proviene principalmente del orbital $d$ del Cr.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{6. Resultados GaSe+Ad: Adsorción de Mn: sitios de adsorción}
+\sitiostabla{
+\textbf{P-GaSe} & \textbf{3.790} & \textbf{4.830} & \textbf{2.460} & \textbf{2.480} & -- & -- & \textbf{0.000} \\
+\textcolor{red}{Mn @ T$_{\text{Se}}$} & \textcolor{red}{3.794} & \textcolor{red}{4.899} & \textcolor{red}{2.433} & \textcolor{red}{2.509} & \textcolor{red}{2.694} & \textcolor{red}{$-1.266$} & \textcolor{red}{3.00} \\
+Mn @ T$_{\text{Ga}}$ & 3.906 & 5.279 & 2.337 & 2.538 & 0.000 & $-0.526$ & 3.150 \\
+Mn @ H & 3.834 & 4.902 & 2.492 & 2.491 & 1.786 & $-0.848$ & 3.304 \\
+}
+\vfill
+\begin{columns}[T,onlytextwidth]
+\column{0.4\textwidth}
+\centering
+\vspace{0.9cm}
+\includegraphics[width=0.85\textwidth]{assets/sitios_adsorcion.jpg}\\
+{\scriptsize Vista superior 2x2: Sitios T$_{\text{Ga}}$, T$_{\text{Se}}$, H}
+\column{0.56\textwidth}
+\vspace{0.5cm}
+\small
+\centering
+\includegraphics[scale=.28]{assets/monolayer_params.png}\\
+{\scriptsize Vista lateral 2x2: Parámetros estructurales}
+\vfill
+\end{columns}
+\end{frame}
+
+\begin{frame}{6. Resultados GaSe+Ad: Adsorción de Mn: propiedades electrónicas}
+\begin{columns}[T,onlytextwidth]
+\column{0.55\textwidth}
+\centering
+\includegraphics[width=1\textwidth]{assets/dos_mn.png}\\
+{\scriptsize DOS de la monocapa de GaSe con un átomo de Manganeso en sitio $\text{T}_{Se}$}
+\column{0.42\textwidth}
+\centering
+\begin{itemize}
+    \item Sitio más estable: \textbf{T$_{\text{Se}}$}, $E_{ads} = -1.266$~eV, Mag $= 3.00$~$\mu_B$
+    \item Mismo \alert{régimen semimetálico}: espín arriba metálico, espín abajo semiconductor.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{6. Resultados GaSe+Ad: Adsorción de Co: sitios de adsorción}
+\sitiostabla{
+\textbf{P-GaSe} & \textbf{3.790} & \textbf{4.830} & \textbf{2.460} & \textbf{2.480} & -- & -- & \textbf{0.000} \\
+\textcolor{red}{Co @ T$_{\text{Se}}$} & \textcolor{red}{3.792} & \textcolor{red}{4.770} & \textcolor{red}{2.432} & \textcolor{red}{2.508} & \textcolor{red}{2.537} & \textcolor{red}{$-2.192$} & \textcolor{red}{1.000} \\
+Co @ T$_{\text{Ga}}$ & 3.946 & 5.171 & 2.363 & 2.584 & 0.000 & $-0.974$ & 1.120 \\
+Co @ H & 3.890 & 4.928 & 2.432 & 2.512 & $-0.340$ & $-1.124$ & 1.170 \\
+}
+\vfill
+\begin{columns}[T,onlytextwidth]
+\column{0.4\textwidth}
+\centering
+\vspace{0.9cm}
+\includegraphics[width=0.85\textwidth]{assets/sitios_adsorcion.jpg}\\
+{\scriptsize Vista superior 2x2: Sitios T$_{\text{Ga}}$, T$_{\text{Se}}$, H}
+\column{0.56\textwidth}
+\vspace{0.5cm}
+\small
+\centering
+\includegraphics[scale=.28]{assets/monolayer_params.png}\\
+{\scriptsize Vista lateral 2x2: Parámetros estructurales}
+\vfill
+\end{columns}
+\end{frame}
+
+\begin{frame}{6. Resultados GaSe+Ad: Adsorción de Co: propiedades electrónicas}
+\begin{columns}[T,onlytextwidth]
+\column{0.55\textwidth}
+\centering
+\includegraphics[width=1\textwidth]{assets/dos_co.png}\\
+{\scriptsize DOS de la monocapa de GaSe con un átomo de cobalto en sitio $\text{T}_{Se}$}
+\column{0.42\textwidth}
+\centering
+\begin{itemize}
+    \item Sitio más estable: \textbf{T$_{\text{Se}}$}, $E_{ads} = -2.192$~eV, Mag $= 1.00$~$\mu_B$ (el más bajo de la serie).
+    \item Canal espín abajo metálico (cruza $E_F$); espín arriba con brecha $\sim 0.8$~eV $\Rightarrow$ \alert{régimen semimetálico} con polarización del \textbf{100\%}.
+    \item Presencia de una \textbf{banda casi plana} (espín abajo), indicando electrones $3d$ del Co fuertemente localizados.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{6. Resultados GaSe+Ad: Adsorción de Ni: sitios de adsorción}
+\sitiostabla{
+\textbf{P-GaSe} & \textbf{3.790} & \textbf{4.830} & \textbf{2.460} & \textbf{2.480} & -- & -- & \textbf{0.000} \\
+\textcolor{red}{Ni @ T$_{\text{Se}}$} & \textcolor{red}{3.789} & \textcolor{red}{4.750} & \textcolor{red}{2.385} & \textcolor{red}{2.510} & \textcolor{red}{2.760} & \textcolor{red}{$-2.685$} & \textcolor{red}{1.726} \\
+Ni @ T$_{\text{Ga}}$ & 3.982 & 5.136 & 2.371 & 2.572 & 0.000 & $-1.921$ & 1.276 \\
+Ni @ H & 3.811 & 4.908 & 2.441 & 2.492 & 1.821 & $-1.262$ & 1.578 \\
+}
+\vfill
+\begin{columns}[T,onlytextwidth]
+\column{0.4\textwidth}
+\centering
+\vspace{0.9cm}
+\includegraphics[width=0.85\textwidth]{assets/sitios_adsorcion.jpg}\\
+{\scriptsize Vista superior 2x2: Sitios T$_{\text{Ga}}$, T$_{\text{Se}}$, H}
+\column{0.56\textwidth}
+\vspace{0.5cm}
+\small
+\centering
+\includegraphics[scale=.28]{assets/monolayer_params.png}\\
+{\scriptsize Vista lateral 2x2: Parámetros estructurales}
+\vfill
+\end{columns}
+\end{frame}
+
+\begin{frame}{6. Resultados GaSe+Ad: Adsorción de Ni: propiedades electrónicas}
+\begin{columns}[T,onlytextwidth]
+\column{0.55\textwidth}
+\centering
+\includegraphics[width=1\textwidth]{assets/dos_ni.png}\\
+{\scriptsize DOS de la monocapa de GaSe con un átomo de Níquel en sitio $\text{T}_{Se}$}
+\column{0.42\textwidth}
+\centering
+\begin{itemize}
+    \item Sitio más estable: \textbf{T$_{\text{Se}}$}, $E_{ads} = -2.685$~eV, Mag $= 1.726$~$\mu_B$ — la adsorción \alert{más fuerte} de los cuatro metales.
+    \item Ambos canales de espín cruzan $E_F$ $\Rightarrow$ \alert{régimen metálico magnético} (no semimetálico).
+    \item El PDOS revela que los orbitales $d$ del Ni (canal espín abajo) se encuentran \textbf{fuertemente localizados} cerca del nivel de Fermi.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{6. Resultados GaSe+Ad: Tabla comparativa: sitio T$_{\text{Se}}$ (el más favorable)}
+\small
+\centering
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Sistema} & $a$ (\AA) & $d_{\text{Se-Se}}$ (\AA) & $d_{\text{Ad-Layer}}$ (\AA) & $E_{ads}$ (eV) & Mag$_T$ ($\mu_B$) \\
+\midrule
+P-GaSe & 3.790 & 4.830 & -- & -- & 0.000 \\
+\midrule
+Cr @ T$_{\text{Se}}$ & 3.790 & 4.810 & 2.510 & $-1.160$ & 4.00 \\
+Mn @ T$_{\text{Se}}$ & 3.794 & 4.899 & 2.694 & $-1.266$ & 3.00 \\
+Co @ T$_{\text{Se}}$ & 3.792 & 4.770 & 2.537 & $-2.192$ & 1.00 \\
+Ni @ T$_{\text{Se}}$ & 3.789 & 4.750 & 2.760 & $-2.685$ & 1.726 \\
+\bottomrule
+\end{tabular}
+\vfill
+\vspace{0.2cm}
+\begin{alertblock}<2->{Sitio T$_{\text{Ga}}$: inestabilidad sistemática}
+En los cuatro metales, T$_{\text{Ga}}$ conduce a \textbf{absorción coplanar} ($d_{\text{Ad-Layer}} \approx 0.000$~\AA): el metal queda contenido en el plano de Se, expandiendo la celda ($a \sim 3.9$--$4.0$~\AA).
+\end{alertblock}
+\end{frame}
+
+
+\begin{frame}{6. Resultados GaSe+Ad: Hallazgo central: dos regímenes electrónicos}
+La adsorción cierra por completo la brecha semiconductora original ($E_g = 1.96$~eV), pero la topología de bandas cerca de $E_F$ define \textbf{dos regímenes} distintos:
+\vfill
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{exampleblock}{\regimensemimetalico{} (\textit{half metallic}) --- Cr, Mn, Co}
+\begin{itemize}
+    \small
+    \item Un canal de espín conserva carácter semiconductor; el opuesto es metálico.
+    \item Polarización de espín del \textbf{100\%} en la conducción.
+    \item Momentos magnéticos \textbf{enteros}: 4.0, 3.0, 1.0~$\mu_B$.
+\end{itemize}
+\end{exampleblock}
+\column{0.48\textwidth}
+\begin{alertblock}{\regimenmetalico{} --- Ni}
+\begin{itemize}
+    \small
+    \item Ambos canales de espín cruzan $E_F$.
+    \item Sin canal con brecha de energía.
+    \item Momento magnético \textbf{no entero}: 1.726~$\mu_B$.
+\end{itemize}
+\end{alertblock}
+\end{columns}
+\vfill
+\begin{block}{Relevancia}
+Los sistemas \textit{half metallic} (Cr, Mn, Co + GaSe) son candidatos idóneos para dispositivos espintrónicos a nanoescala: inyectores o filtros de espín bidimensionales.
+\end{block}
+\end{frame}
+
+% ============================================================
+\section{Conclusiones}
+\sectiondivider{Conclusiones}
+% ============================================================
+
+\begin{frame}{7. Conclusiones (I)}
+\begin{enumerate}
+    \item La monocapa prístina de GaSe es \textbf{energéticamente estable y potencialmente exfoliable}: $E_{form} = -2.263$~eV, $E_{exf} = 28.295$~meV/\AA$^2$, $E_{coh} = -4.728$~eV. Electrónicamente es un semiconductor de brecha indirecta ($E_g = 1.96$~eV), no magnético.
+    \vspace{6pt}
+    \item La adsorción de Cr, Mn, Co y Ni muestra clara preferencia por el sitio \textbf{T$_{\text{Se}}$}. El sitio T$_{\text{Ga}}$ es sistemáticamente inestable: induce absorción coplanar con deformación severa de la celda.
+    \vspace{6pt}
+    \item La fuerza del enlace metal--superficie \textbf{crece} hacia el final de la serie 3$d$: el Ni presenta la energía de adsorción más negativa ($-2.685$~eV), reflejando una interacción altamente eficiente con los estados $p$ del Se.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{7. Conclusiones (II)}
+\begin{enumerate}
+\setcounter{enumi}{3}
+    \item ¿Cómo encaja en la motivación ambiental? Los resultados aportan dos ingredientes de principio:
+    \begin{itemize}
+        \item (i) La adsorción es energéticamente favorable (la monocapa “captura” el metal).
+        \item (ii) El sistema resultante tiene un momento magnético neto y cambia su estructura electrónica (base para una respuesta magnética y para una señal de detección).
+    \end{itemize}
+    \vspace{6pt}
+    \item Las DOS revelan una \textbf{alta capacidad de modulación electrónica}: Cr, Mn y Co inducen un régimen \textbf{semimetálico}; Ni induce un régimen \textbf{metálico magnético}. Las monocapas funcionalizadas (en particular los sistemas \textit{half metallic}) son candidatas idóneas para dispositivos espintrónicos a nanoescala, además de potenciales 
+\end{enumerate}
+\vfill
+\centering
+\small\textit{``Cada final es un nuevo comienzo. La naturaleza no hace saltos, pero tampoco se detiene.'' — Philip W. Anderson}
+\end{frame}
+
+\begin{frame}{Participación en eventos y publicaciones}
+
+\begin{alertblock}{Eventos}
+\end{alertblock}
+
+{\scriptsize
+\begin{itemize}
+    \item Julián Aros, Camilo A. Huertas-Archila y Miguel J. Espitia-Rico.\textit{Propiedades estructurales y electrónicas de la monocapa de GaSe: un estudio mediante DFT}. XXX Congreso Nacional de Física, Manizales, Colombia, octubre de 2025.
+    
+    \item Julián A. Aros-González, Camilo A. Huertas-Archila y Miguel J. Espitia-Rico. \textit{Adsorption of Cobalt (Co) and Nickel (Ni) Atoms on a Gallium Selenide (GaSe) Monolayer}. Compound Semiconductor Week 2026 (CSW2026), Kumamoto, Japón, mayo de 2026.
+\end{itemize}
+}
+
+\begin{alertblock}{Publicaciones}
+\end{alertblock}
+{\scriptsize
+\begin{itemize}
+    \item Aros-González, J. A., Huertas-Archila, C. A., \& Espitia-Rico, M. J. (2026). \textit{Structural and Electronic Properties of Bulk $\beta$(2H)-GaSe from First-Principles DFT Calculations with van der Waals Corrections}. arXiv. \url{https://doi.org/10.48550/arXiv.2609.10301}  
+    \item Huertas-Archila, C. A., Aros-González, J. A., \& Espitia-Rico, M. J. (2026). \textit{Evaluación mediante DFT de la adsorción de los átomos de cromo, manganeso, cobalto y níquel sobre la monocapa GaSe}. [Manuscrito en preparación].
+\end{itemize}
+}
+\end{frame}
+
+% ---------------- Cierre ----------------
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[white] (current page.south west) rectangle (current page.north east);
+  \fill[NavyPrimary] (current page.north west) rectangle ([yshift=-0.28cm]current page.north east);
+  \fill[TealAccent] (current page.north west) rectangle ([yshift=-0.34cm]current page.north east);
+  \fill[NavyPrimary] (current page.north west) rectangle ([yshift=-0.28cm]current page.north east);
+  \begin{scope}[shift={($(current page.south east)+(-1.6cm,1.5cm)$)}]
+    \hexcluster[NavyPrimary]
+  \end{scope}
+\end{tikzpicture}
+\vspace{0.4cm}
+\begin{columns}[T,onlytextwidth]
+\column{0.46\textwidth}
+\centering
+\includegraphics[scale=.25]{assets/cierre.jpeg}
+\column{0.46\textwidth}
+\vspace{1.9cm}
+\centering
+{\color{NavyPrimary}\Huge\bfseries ¡Gracias!}\\[8pt]
+{\color{TealAccent}\Large ¿Preguntas?}\\[22pt]
+{\color{Charcoal}\small
+Camilo Andrés Huertas Archila \\ Julián Armando Aros González \\[8pt]
+Director: Ph.D. Miguel Espitia Rico \\
+Universidad Distrital Francisco José de Caldas}
+\end{columns}
+\end{frame}
+}
+
+\begin{frame}{Agradecimientos de Camilo}
+\begin{itemize}
+    \setlength{\itemsep}{1em}
+    \item A la Física por enseñarme a maravillarme ante la naturaleza y comprender que este aprendizaje es un viaje para toda la vida.
+    \item A mis amigos, compañeros y profesores por las lecciones compartidas dentro y fuera del aula, y a todas las personas que dejaron una huella invaluable en mi camino.
+    \item A las experiencias del liderazgo estudiantil por despertar mi conciencia social sobre la ciencia en nuestro país y regalarme amistades con mis mismas inquietudes.
+    \item A mi familia, a mis padres por ser mi pilar y apoyo incondicional, a mis hermanos por hacer el día a día más llevadero, y a Hachy por acompañarme casi media vida.
+    \item A la Universidad Distrital, mi Alma Mater, por haberme brindado el espacio público para estudiar lo que quise.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Agradecimientos de Julián}
+\vfill
+\centering
+{\Large\bfseries A \textit{Abbā} (\cjRL{'>b'})}\\[18pt]
+\begin{minipage}{0.82\textwidth}
+\setlength{\parskip}{10pt}
+\centering\itshape
+\uncover{A mi mamá, Fanny, y a mis hermanas, porque si hoy llegué hasta aquí es por el apoyo recibido por parte de ellas.}
+
+\uncover{A mis amigos y a mis profesores, por las dudas compartidas y por la confianza que depositaron en mí antes de que yo mismo pudiera reconocerla.}
+
+\end{minipage}
+\vfill
+\end{frame}
+
+% ---------------- Contexto institucional ----------------
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[NavyPrimary] (current page.north west) rectangle ([yshift=-0.28cm]current page.north east);
+  \fill[TealAccent] (current page.north west) rectangle ([yshift=-0.34cm]current page.north east);
+  \fill[NavyPrimary] (current page.north west) rectangle ([yshift=-0.28cm]current page.north east);
+  \begin{scope}[shift={($(current page.south east)+(-1.6cm,1.5cm)$)}]
+    \hexcluster[NavyPrimary]
+  \end{scope}
+\end{tikzpicture}
+\vspace{0.35cm}
+\begin{columns}[T,onlytextwidth]
+\column{0.46\textwidth}
+\centering
+\includegraphics[height=7.8cm,keepaspectratio]{logos/portada.png}
+ 
+\column{0.46\textwidth}
+\centering
+\includegraphics[height=1.2cm]{logos/logo_fisica.pdf}\hspace{6pt}%
+\includegraphics[height=1.2cm]{logos/logo_siphys.jpg}\hspace{6pt}%
+\includegraphics[height=1.2cm]{logos/logo_gefem.jpg}
+\vspace{10pt}
+ 
+\small\raggedright
+Trabajo de grado desarrollado en el semillero de investigación \textit{Simulation of Physical Systems Using Multiscale Methods} (\textbf{SiPhyS}), adscrito al grupo de investigación \textit{Grupo de Estudio de Temas de la Física, la Estadística y la Matemática} (\textbf{GEFEM}).
+\end{columns}
+\end{frame}
+}
+
+
+
+% ---------------- Diapositivas adicionales (después del cierre) ----------------
+\begin{frame}{Pseudopotenciales}
+\begin{columns}[T,onlytextwidth]
+\column{0.50\textwidth}
+
+\includegraphics[height=7cm,keepaspectratio]{img/pseudo.png}
+
+\column{0.50\textwidth}
+
+\vspace{1.2cm}
+Aproximación para simplificar los cálculos de la estructura electronica.
+
+\vspace{1cm}
+Se reemplaza el potencial de Coulomb cerca de los núcleos (que diverge) por un pseudopotencial o potencial efectivo.
+
+\vspace{1cm}
+Las funciones de onda cerca del núcleo oscilan violentamente.
+
+\end{columns}
+\end{frame}
+
+
+\begin{frame}{Energías características del sistema}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\textbf{Formación}
+\[
+E_{form} = \frac{E_{totMonocapa}}{2} - \frac{E_{GaFund}}{8} - \frac{E_{SeFund}}{3}
+\]
+\textbf{Cohesión}
+\[
+E_{coh} = \frac{E_{totMonocapa} - 2E_{GaIso} - 2E_{SeIso}}{4}
+\]
+\column{0.48\textwidth}
+\textbf{Exfoliación}
+\[
+E_{exf} = \frac{E_{mono} - E_{bulk,N} + E_{bulk,N-1}}{A_{sup}}
+\]
+\textbf{Adsorción}
+\[
+E_{ads} = E_{sistema} - E_{monocapa} - E_{\text{átomo aislado}}
+\]
+\end{columns}
+\vfill
+\begin{alertblock}{Convención de signos}
+En todos los casos, un valor \textbf{negativo} indica un proceso exotérmico y termodinámicamente favorable (mayor estabilidad / mayor fuerza de enlace).
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Ciclo autoconsistente}
+Sistema interactuante $\rightarrow$ sistema equivalente \textbf{no interactuante} con la misma densidad de estado base:
+\[
+\left[-\frac{\hbar^{2}}{2}\nabla^2 + V_{\text{eff}}(\mathbf r)\right]\psi_i(\mathbf r) = \varepsilon_i\,\psi_i(\mathbf r), \qquad
+V_{\text{eff}} = V_{\text{ext}} + V_{\text{Hartree}} + V_{xc}
+\]
+\begin{columns}[T,onlytextwidth]
+\column{0.55\textwidth}
+\textbf{Ciclo SCF (\textit{Self-Consistent Field}):}
+\begin{enumerate}
+    \small
+    \item Densidad de prueba $\rho^{(0)}(\mathbf r)$
+    \item Construir $V_{\text{eff}}$
+    \item Resolver Kohn--Sham $\rightarrow \{\psi_i\}$
+    \item Recalcular $\rho^{(n+1)} = \sum_i |\psi_i|^2$
+    \item ¿Convergió? No $\rightarrow$ mezclar y repetir
+\end{enumerate}
+\column{0.4\textwidth}
+\begin{alertblock}{Única aproximación}
+Toda la formulación de Kohn--Sham es exacta en principio; la única aproximación reside en la forma funcional de
+\[
+V_{xc}(\mathbf r) = \frac{\delta E_{xc}[\rho]}{\delta \rho(\mathbf r)}
+\]
+\end{alertblock}
+\end{columns}
+\end{frame}
+
+
+
+\begin{frame}{Optimización de parámetros: $E_{\text{cut}}^{\text{wfc}}$}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth]{optimizaciones/Ecutwfc_meV.png}
+
+\column{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth]{optimizaciones/Ecutwfc_1meV.png}
+
+\end{columns}
+\end{frame}
+
+\begin{frame}{Optimización de parámetros: $E_{\text{cut}}^{\rho}$}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth]{optimizaciones/Ecutrho_meV.png}
+
+\column{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth]{optimizaciones/Ecutrho_1meV.png}
+
+\end{columns}
+\end{frame}
+
+\begin{frame}{Optimización de parámetros: muestreo de puntos $k$}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth]{optimizaciones/k_points_meV.png}
+
+\column{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth]{optimizaciones/k_points_1meV.png}
+
+\end{columns}
+\end{frame}
+
+\begin{frame}{Optimización de parámetros: vacio}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth]{optimizaciones/Parametro_c_meV.png}
+
+\column{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth]{optimizaciones/Parametro_c_1meV.png}
+
+\end{columns}
+\end{frame}
+
+\begin{frame}{Propiedades electrónicas del GaSe en volumen}
+\centering
+\includegraphics[scale=.42]{assets/bandas_pdos_GMKGA (1).png}
+\end{frame}
+
+\begin{frame}{Estructura de bandas: Cr @ T$_{\text{Se}}$}
+\centering
+\includegraphics[scale=.75]{assets/bands_cr.png}
+\end{frame}
+
+\begin{frame}{Estructura de bandas: Mn @ T$_{\text{Se}}$}
+\centering
+\includegraphics[scale=.75]{assets/bands_mn.png}
+\end{frame}
+
+\begin{frame}{Estructura de bandas: Co @ T$_{\text{Se}}$}
+\centering
+\includegraphics[scale=.75]{assets/bands_co.png}
+\end{frame}
+
+\begin{frame}{Estructura de bandas: Ni @ T$_{\text{Se}}$}
+\centering
+\includegraphics[scale=.75]{assets/bands_ni.png}
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{frame}{6. Resultados GaSe+Ad: Tendencia: fuerza del enlace de adsorción}
+\centering
+% Figura y texto escalados al 80%
+\begin{tikzpicture}[scale=0.8, transform shape]
+\begin{scope}
+\draw[-{Latex[length=3mm]}, thick] (0,0) -- (10.5,0) node[right]{\footnotesize serie 3$d$};
+\draw[-{Latex[length=3mm]}, thick] (0,0) -- (0,5.2) node[above]{\footnotesize $|E_{ads}|$ (eV)};
+\foreach \x/\lab in {1/Cr,4/Mn,7/Co,10/Ni}{
+  \draw (\x,-0.1) -- (\x,0.1);
+  \node[below] at (\x,-0.15) {\footnotesize \lab};
+}
+\draw[NavyPrimary, very thick, -{Latex[length=2.5mm]}] (1,1.16) -- (4,1.266) -- (7,2.192) -- (10,2.685);
+\foreach \x/\y/\v in {1/1.16/{-1.160}, 4/1.266/{-1.266}, 7/2.192/{-2.192}, 10/2.685/{-2.685}}{
+  \filldraw[TealAccent] (\x,\y) circle (2.2pt);
+  \node[above] at (\x,\y+0.15) {\footnotesize \v~eV};
+}
+\end{scope}
+\end{tikzpicture}
+\vfill
+\small
+\begin{itemize}
+    \item La energía de adsorción se vuelve progresivamente más negativa hacia el final de la serie 3$d$: Cr $\to$ Mn $\to$ Co $\to$ Ni.
+    \item Esta mayor estabilidad (Co, Ni) refleja una interacción \textbf{fuertemente ligante}, evidenciada estructuralmente en la profunda reestructuración de la banda de valencia observada en los PDOS.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{6. Resultados GaSe+Ad: Tendencia: evolución del momento magnético}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & Cr ($3d^54s^1$) & Mn ($3d^54s^2$) & Co ($3d^74s^2$) & Ni ($3d^84s^2$) \\
+\midrule
+Mag$_T$ ($\mu_B$) & 4.00 & 3.00 & 1.00 & 1.726 \\
+\bottomrule
+\end{tabular}
+\vfill
+\begin{itemize}
+    \small
+    \item Monocapa prístina: no magnética ($0.000\,\mu_B$). La adsorción induce magnetización neta en todos los casos.
+    \item El momento magnético decrece hacia el final de la serie (Cr $\to$ Co), pero \textbf{no sigue un conteo simple de electrones atómicos}: el Ni rompe la tendencia monótona.
+    \item Origen: ocupación parcial y desigual del orbital $d$ del metal entre canales de espín, moldeada por la hibridación con la monocapa.
+\end{itemize}
+\end{frame}
+
+
+
+\end{document}
