@@ -34,9 +34,13 @@ cd tesis && latexmk -pdf main.tex
 cd ../presentacion && latexmk -pdf main.tex
 ```
 
-## Eventos y publicaciones
+## Publicaciones
 
-* Aros-González, J. A., Huertas-Archila, C. A. y Espitia-Rico, M. J. (2026). *Structural and Electronic Properties of Bulk β(2H)-GaSe from First-Principles DFT Calculations with van der Waals Corrections*. arXiv. https://doi.org/10.48550/arXiv.2609.10301
+* Huertas-Archila, C. A., Aros-González, J. A. y Espitia-Rico, M. J. (2026). *Stability of Gallium Selenide (GaSe) Monolayer: A First-Principles Study*. European Journal of Applied Physics, 8(6), 20-25. https://doi.org/10.24018/ejphysics.2026.8.6.70817
+* Aros-González, J. A., Huertas-Archila, C. A. y Espitia-Rico, M. J. (2026). *Structural and Electronic Properties of Bulk β(2H)-GaSe from First-Principles DFT Calculations with van der Waals Corrections*. Preprint, arXiv. https://doi.org/10.48550/arXiv.2609.10301
+
+## Eventos
+
 * XXX Congreso Nacional de Física, Manizales, Colombia, 2025.
 * Compound Semiconductor Week 2026 (CSW2026), Kumamoto, Japón, 2026.
 * X Encuentro Regional de Física e I Congreso Internacional de Ciencias Físicas, Universidad de Córdoba, Montería, Colombia, 2026.
